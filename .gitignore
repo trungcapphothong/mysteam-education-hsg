@@ -1,0 +1,18 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment secrets
+.env
+.env*.local
+
+# Generated Themis 600 test archives (regenerate via: python3 themis-workspace/gen_all_tests.py)
+themis-workspace/Tasks/
+releases/
+__pycache__/
+*.pyc
+.DS_Store

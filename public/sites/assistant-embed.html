@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trợ lý thầy Điệp (python-hsg12) · Gợi ý từng bước không giải hộ</title>
+  <meta name="description" content="Khung nhúng Trợ lý thầy Điệp chế độ python-hsg12 (qwen2.5-coder:7b / tmd-python) dành cho đội tuyển HSG Tin học 12 TP.HCM – phương pháp Socratic gợi ý từng bước không giải hộ." />
+  <link rel="canonical" href="https://mysteam.education/assistant-embed.html" />
+  <meta name="author" content="mysteam.education (admin@mysteam.education)" />
+  <meta property="og:site_name" content="mysteam.education" />
+  <meta property="og:url" content="https://mysteam.education/assistant-embed.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: hsl(40, 26%, 97%);
+      --surface: #fff;
+      --subtle: hsl(40, 20%, 93%);
+      --ink: hsl(218, 30%, 14%);
+      --ink-2: hsl(218, 15%, 36%);
+      --muted: hsl(218, 10%, 52%);
+      --border: hsl(216, 18%, 87%);
+      --border-strong: hsl(216, 18%, 75%);
+      --brand: hsl(160, 62%, 28%);
+      --brand-hover: hsl(160, 64%, 22%);
+      --brand-soft: hsl(158, 44%, 93%);
+      --navy: hsl(214, 56%, 24%);
+      --navy-soft: hsl(214, 50%, 94%);
+      --amber: hsl(32, 86%, 40%);
+      --amber-soft: hsl(38, 92%, 93%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    code, pre { font-family: "JetBrains Mono", monospace; }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+    .topbar-inner { max-width: 1100px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 9px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; }
+    .brand-name { font-weight: 800; font-size: 0.96rem; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); }
+    .nav { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav a { font-size: 0.84rem; font-weight: 600; color: var(--ink-2); padding: 0.42rem 0.75rem; border-radius: 7px; }
+    .nav a:hover, .nav a.active { background: var(--brand-soft); color: var(--brand); }
+
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 1.35rem 1.25rem 2.5rem; }
+    .shell {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      display: grid; grid-template-columns: 290px 1fr; min-height: 620px;
+    }
+
+    .sidebar {
+      background: var(--subtle); border-right: 1px solid var(--border);
+      padding: 1.2rem; display: flex; flex-direction: column; gap: 1rem;
+    }
+    .mode-badge {
+      display: inline-block; font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem; font-weight: 700; padding: 0.22rem 0.55rem;
+      border-radius: 5px; background: var(--navy); color: #fff;
+    }
+    .rule-box {
+      background: var(--amber-soft); border: 1px solid hsl(38, 60%, 80%);
+      border-radius: 10px; padding: 0.8rem; font-size: 0.8rem; color: var(--ink);
+    }
+    .rule-box strong { color: var(--amber); display: block; margin-bottom: 0.25rem; }
+
+    .prompt-list { display: flex; flex-direction: column; gap: 0.45rem; }
+    .prompt-btn {
+      text-align: left; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.55rem 0.7rem; font-size: 0.79rem; color: var(--ink);
+      cursor: pointer; font-family: inherit; transition: border-color 0.15s, background 0.15s;
+    }
+    .prompt-btn:hover { border-color: var(--brand); background: var(--brand-soft); }
+
+    .endpoint-box { margin-top: auto; padding-top: 0.8rem; border-top: 1px solid var(--border); font-size: 0.76rem; color: var(--ink-2); }
+    .endpoint-box select {
+      width: 100%; margin-top: 0.35rem; padding: 0.4rem 0.55rem;
+      border: 1px solid var(--border-strong); border-radius: 6px;
+      background: var(--surface); font-size: 0.78rem;
+    }
+
+    .chat-col { display: flex; flex-direction: column; height: 640px; }
+    .chat-header {
+      padding: 0.95rem 1.2rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+    }
+    .chat-header h1 { font-size: 1.02rem; font-weight: 800; }
+    .status-pill {
+      font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.55rem;
+      border-radius: 999px; background: var(--brand-soft); color: var(--brand);
+    }
+
+    .messages {
+      flex: 1; overflow-y: auto; padding: 1.15rem;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .msg { max-width: 86%; padding: 0.8rem 1rem; border-radius: 12px; font-size: 0.88rem; white-space: pre-wrap; }
+    .msg.assistant { align-self: flex-start; background: var(--subtle); border: 1px solid var(--border); }
+    .msg.user { align-self: flex-end; background: var(--navy); color: #fff; }
+    .msg-role { font-size: 0.72rem; font-weight: 700; opacity: 0.75; margin-bottom: 0.25rem; }
+
+    .composer {
+      border-top: 1px solid var(--border); padding: 0.85rem 1rem;
+      display: flex; gap: 0.6rem; align-items: flex-end; background: var(--surface);
+    }
+    .composer textarea {
+      flex: 1; min-height: 54px; max-height: 150px; resize: vertical;
+      border: 1px solid var(--border-strong); border-radius: 9px;
+      padding: 0.65rem 0.8rem; font-family: inherit; font-size: 0.88rem;
+    }
+    .btn {
+      background: var(--brand); color: #fff; border: none; border-radius: 8px;
+      padding: 0.68rem 1.05rem; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-clear {
+      background: transparent; color: var(--ink-2); border: 1px solid var(--border-strong);
+      border-radius: 6px; padding: 0.3rem 0.6rem; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+
+    @media (max-width: 840px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo">TMĐ</div>
+        <div>
+          <div class="brand-name">Trợ lý thầy Điệp · Chế độ python-hsg12</div>
+          <div class="brand-sub">qwen2.5-coder:7b / tmd-python · Gợi ý từng bước không giải hộ</div>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Kho 06 bộ đề</a>
+        <a href="exams.html">Phòng đề 30 bài</a>
+        <a href="roadmap.html">Lịch 12+4 tuần</a>
+        <a href="themis-guide.html">Chuẩn Themis 1.9</a>
+        <a href="assistant-embed.html" class="active">Trợ lý thầy Điệp</a>
+        <a href="xp-widget.html">Ghi nhận TMD-XP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="shell">
+      <aside class="sidebar">
+        <div>
+          <span class="mode-badge">assistant_mode: python-hsg12</span>
+          <p style="font-size:0.82rem;color:var(--ink-2);margin-top:0.5rem;">
+            Mô hình chuẩn: <code>qwen2.5-coder:7b</code> (<code>tmd-python</code>) tối ưu cho bài toán HSG Tin học 12 TP.HCM.
+          </p>
+        </div>
+
+        <div class="rule-box">
+          <strong>Nguyên tắc Socratic (Không giải hộ)</strong>
+          Trợ lý chỉ phân tích hướng đi, độ phức tạp O(...), chỉ ra bẫy TLE/tràn số và đặt 1 câu hỏi gợi mở để em tự viết lời giải hoàn chỉnh.
+        </div>
+
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:0.45rem;">Câu hỏi mẫu nhanh</div>
+          <div class="prompt-list">
+            <button type="button" class="prompt-btn" data-q="Gợi ý từng bước cách tối ưu Sàng nguyên tố bytearray đến 10^6 trong Python cho Đề 01 Bài 1 (không đưa đáp án hoàn chỉnh).">1. Tối ưu Sàng nguyên tố Python 10^6 (DE-01)</button>
+            <button type="button" class="prompt-btn" data-q="Vì sao bài Cặp chỉ số ổn định N=200000 chạy hai vòng for bị TLE? Gợi ý cách dùng Two Pointers.">2. Khử TLE O(N²) bằng Two Pointers (DE-01)</button>
+            <button type="button" class="prompt-btn" data-q="Hướng dẫn cách nghĩ hàm check(mid) cho bài Chặt nhị phân trên kết quả phân bổ máy chủ (DE-05 Bài 2).">3. Thiết kế check(mid) Chặt nhị phân (DE-05)</button>
+            <button type="button" class="prompt-btn" data-q="Giải thích ý tưởng đồ thị trạng thái 2 tầng dist[u][0/1] cho bài Dijkstra có 1 vé giảm nửa (DE-06 Bài 4).">4. Mô hình hóa Dijkstra 2 tầng (DE-06)</button>
+            <button type="button" class="prompt-btn" data-q="Cách kiểm tra lỗi RecursionError và Fast I/O trên phần mềm chấm Themis 1.9 cho Python 3.">5. Chống lỗi Fast I/O &amp; RecursionError</button>
+          </div>
+        </div>
+
+        <div class="endpoint-box">
+          <label for="api-origin"><strong>Máy chủ API Trợ lý:</strong></label>
+          <select id="api-origin">
+            <option value="https://mysteam.education">mysteam.education (Chính thức)</option>
+            <option value="https://thaydiepro.vercel.app">Production · thaydiepro.vercel.app</option>
+            <option value="https://thaydiep.pro">Domain chính · thaydiep.pro</option>
+            <option value="http://192.168.1.168:3000">Phòng máy LAN · 192.168.1.168:3000</option>
+            <option value="http://localhost:3000">Localhost · localhost:3000</option>
+          </select>
+          <p style="margin-top:0.55rem;">
+            <a href="https://thaydiepro.vercel.app/tro-ly-thay-diep" target="_blank" rel="noreferrer" style="color:var(--brand);font-weight:700;text-decoration:underline;">
+              Mở trang Trợ lý toàn màn hình ↗
+            </a>
+          </p>
+        </div>
+      </aside>
+
+      <section class="chat-col" aria-label="Khung trò chuyện Trợ lý thầy Điệp">
+        <div class="chat-header">
+          <div>
+            <h1>Trợ lý thầy Điệp – Python &amp; HSG 12</h1>
+            <div style="font-size:0.76rem;color:var(--muted);">Gợi ý từng bước · Không chép lời giải · Chuẩn 120 phút TP.HCM</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span class="status-pill" id="conn-status">Sẵn sàng (python-hsg12)</span>
+            <button type="button" class="btn-clear" id="btn-clear">Làm mới</button>
+          </div>
+        </div>
+
+        <div class="messages" id="chat-messages">
+          <div class="msg assistant">
+            <div class="msg-role">Trợ lý thầy Điệp · python-hsg12</div>Chào em! Thầy luôn sẵn sàng hỗ trợ đội tuyển HSG Tin học 12 TP.HCM.
+Em hãy dán đề bài (hoặc đoạn code Python đang bị WA / TLE) và nói rõ em đã nghĩ tới bước nào — thầy sẽ gợi ý theo 3 bước:
+1. Nhận diện dạng toán &amp; độ phức tạp mục tiêu O(...).
+2. Gợi ý cấu trúc dữ liệu / bước chuyển trạng thái (không viết hộ trọn bài).
+3. Một câu hỏi nhỏ để em tự chốt code AC trên Themis 1.9!</div>
+        </div>
+
+        <form class="composer" id="chat-form">
+          <textarea id="chat-input" placeholder="Nhập câu hỏi thuật toán hoặc dán đoạn code Python em đang vướng (Ctrl+Enter để gửi)..." required></textarea>
+          <button type="submit" class="btn" id="btn-send">Gửi gợi ý</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const ASSISTANT_MODE = "python-hsg12";
+    const SOCRATIC_SUFFIX = "\n\n[Yêu cầu sư phạm: Trả lời ngắn gọn bằng tiếng Việt theo phương pháp Socratic 3 bước (Phân tích độ phức tạp -> Gợi ý từng bước -> 1 câu hỏi kiểm tra ngược). KHÔNG giải hộ hoàn chỉnh nguyên bài.]";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const apiSelect = document.getElementById("api-origin");
+    if (urlParams.get("api")) {
+      const opt = document.createElement("option");
+      opt.value = urlParams.get("api");
+      opt.textContent = "Tùy chỉnh · " + urlParams.get("api");
+      apiSelect.prepend(opt);
+      apiSelect.value = opt.value;
+    }
+
+    const msgBox = document.getElementById("chat-messages");
+    const inputEl = document.getElementById("chat-input");
+    const sendBtn = document.getElementById("btn-send");
+    const statusPill = document.getElementById("conn-status");
+    let history = [];
+
+    function appendMsg(role, text) {
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      const lbl = document.createElement("div");
+      lbl.className = "msg-role";
+      lbl.textContent = role === "user" ? "Học viên HSG 12" : "Trợ lý thầy Điệp · python-hsg12";
+      const body = document.createElement("div");
+      body.textContent = text;
+      div.append(lbl, body);
+      msgBox.appendChild(div);
+      msgBox.scrollTop = msgBox.scrollHeight;
+      return body;
+    }
+
+    function offlineSocraticHint(q) {
+      const low = q.toLowerCase();
+      if (low.includes("sàng") || low.includes("nguyên tố")) {
+        return "Chế độ gợi ý cục bộ (cụm AI phòng máy đang tạm nghỉ):\n1. Độ phức tạp mục tiêu: O(M log log M + Q) với M = 10^6.\n2. Bước gợi ý: Dùng `bytearray(b'\\x01') * (M + 1)` thay vì `list` boolean; đánh dấu bội bằng lát cắt `is_prime[p*p::p] = bytearray(...)`, sau đó dựng mảng cộng dồn `pref[i]`.\n3. Câu hỏi cho em: Với mỗi truy vấn [L, R], công thức tính nhanh số lượng trong O(1) từ mảng `pref` là gì (chú ý khi L = 1)?";
+      }
+      if (low.includes("nhị phân") || low.includes("check") || low.includes("máy chủ") || low.includes("trạm sạc")) {
+        return "Chế độ gợi ý cục bộ (cụm AI phòng máy đang tạm nghỉ):\n1. Độ phức tạp mục tiêu: O(N log(MaxVal)).\n2. Bước gợi ý: Xác định miền tìm kiếm [lo, hi] (ví dụ lo = max(A), hi = sum(A)). Viết hàm tham lam `check(mid)` đếm số đoạn cần tách hoặc số trạm đặt được trong O(N).\n3. Câu hỏi cho em: Nếu `check(mid)` đúng, em nên co `hi = mid` hay tăng `lo = mid + 1` tùy theo bài toán tìm Min hay Max?";
+      }
+      if (low.includes("dijkstra") || low.includes("2 tầng") || low.includes("giảm nửa")) {
+        return "Chế độ gợi ý cục bộ (cụm AI phòng máy đang tạm nghỉ):\n1. Độ phức tạp mục tiêu: O((N + M) log N) với `heapq`.\n2. Bước gợi ý: Nhân đôi mỗi đỉnh u thành 2 trạng thái: `(u, 0)` chưa dùng vé và `(u, 1)` đã dùng vé. Từ `(u, 0)` qua cạnh (u->v, w) có 2 nhánh chuyển: không dùng vé sang `(v, 0)` (+w) hoặc dùng vé sang `(v, 1)` (+w//2).\n3. Câu hỏi cho em: Khi lấy `(d, state)` ra khỏi heap, điều kiện nào giúp bỏ qua trạng thái lỗi thời để không bị TLE?";
+      }
+      return "Chế độ gợi ý cục bộ (chưa kết nối tới API /api/assistant/chat):\n1. Bước 1: Kiểm tra giới hạn N để chọn độ phức tạp mục tiêu (N ≤ 2·10^5 cần O(N) hoặc O(N log N)).\n2. Bước 2: Dùng Fast I/O `sys.stdin.buffer.read().split()` và thử viết test nhỏ bằng tay (N = 1, giá trị âm, biên lớn nhất).\n3. Câu hỏi cho em: Đoạn vòng lặp tốn thời gian nhất trong bài của em hiện đang có độ phức tạp bao nhiêu, và em có thể giảm nó bằng sắp xếp / mảng cộng dồn / hai con trỏ không?";
+    }
+
+    async function sendQuestion(question) {
+      const clean = question.trim();
+      if (!clean) return;
+      appendMsg("user", clean);
+      history.push({ role: "user", content: clean + SOCRATIC_SUFFIX });
+      inputEl.value = "";
+      sendBtn.disabled = true;
+      statusPill.textContent = "Đang suy luận...";
+
+      const replyBody = appendMsg("assistant", "Đang kết nối Trợ lý thầy Điệp...");
+      const base = apiSelect.value.replace(/\/+$/, "");
+
+      try {
+        const res = await fetch(`${base}/api/assistant/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            assistant_mode: ASSISTANT_MODE,
+            messages: history.slice(-8)
+          })
+        });
+
+        if (!res.ok || !res.body) {
+          throw new Error("HTTP " + res.status);
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+        let fullText = "";
+        replyBody.textContent = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const parts = buffer.split("\n\n");
+          buffer = parts.pop() || "";
+          for (const chunk of parts) {
+            const line = chunk.trim();
+            if (!line.startsWith("data:")) continue;
+            try {
+              const evt = JSON.parse(line.slice(5).trim());
+              if (evt.delta) {
+                fullText += evt.delta;
+                replyBody.textContent = fullText;
+                msgBox.scrollTop = msgBox.scrollHeight;
+              }
+            } catch {}
+          }
+        }
+
+        if (!fullText.trim()) throw new Error("Empty SSE");
+        history.push({ role: "assistant", content: fullText });
+        statusPill.textContent = "Đã kết nối AI Live";
+      } catch {
+        const fallback = offlineSocraticHint(clean);
+        replyBody.textContent = fallback;
+        history.push({ role: "assistant", content: fallback });
+        statusPill.textContent = "Chế độ gợi ý cục bộ";
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendQuestion(inputEl.value);
+    });
+    inputEl.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        sendQuestion(inputEl.value);
+      }
+    });
+    document.querySelectorAll(".prompt-btn").forEach(btn => {
+      btn.addEventListener("click", () => sendQuestion(btn.dataset.q));
+    });
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      history = [];
+      msgBox.innerHTML = "";
+      appendMsg("assistant", "Đã làm mới phiên học! Em hãy đặt câu hỏi Python / HSG 12 để thầy gợi ý từng bước nhé.");
+    });
+  </script>
+</body>
+</html>

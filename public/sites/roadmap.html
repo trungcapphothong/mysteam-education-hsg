@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch Bồi dưỡng 12+4 Tuần · HSG Tin học 12 TP.HCM 2026–2027</title>
+  <meta name="description" content="Lộ trình bồi dưỡng 12 tuần nền tảng và 4 tuần nước rút cho 6 lớp 10A3, 10A5, 11A4, 12A2, 12T2, 12T3 tại TT GDNN-GDTX Thủ Đức hướng tới ngày thi 26/01/2027." />
+  <link rel="canonical" href="https://mysteam.education/roadmap.html" />
+  <meta name="author" content="mysteam.education (admin@mysteam.education)" />
+  <meta property="og:site_name" content="mysteam.education" />
+  <meta property="og:url" content="https://mysteam.education/roadmap.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: hsl(40, 26%, 97%);
+      --surface: #fff;
+      --subtle: hsl(40, 20%, 93%);
+      --ink: hsl(218, 30%, 14%);
+      --ink-2: hsl(218, 15%, 36%);
+      --muted: hsl(218, 10%, 52%);
+      --border: hsl(216, 18%, 87%);
+      --brand: hsl(160, 62%, 28%);
+      --brand-soft: hsl(158, 44%, 93%);
+      --navy: hsl(214, 56%, 24%);
+      --navy-soft: hsl(214, 50%, 94%);
+      --amber: hsl(32, 86%, 40%);
+      --amber-soft: hsl(38, 92%, 93%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    code { font-family: "JetBrains Mono", monospace; font-size: 0.85em; }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+    .topbar-inner { max-width: 1220px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 9px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; }
+    .brand-name { font-weight: 800; font-size: 0.96rem; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); }
+    .nav { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav a { font-size: 0.84rem; font-weight: 600; color: var(--ink-2); padding: 0.42rem 0.75rem; border-radius: 7px; }
+    .nav a:hover, .nav a.active { background: var(--brand-soft); color: var(--brand); }
+
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .page-head { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; margin-bottom: 1.4rem; }
+    .eyebrow { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); margin-bottom: 0.35rem; }
+    h1 { font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .page-head p { font-size: 0.92rem; color: var(--ink-2); max-width: 72ch; }
+
+    .class-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.65rem; margin: 1.25rem 0 1.6rem; }
+    .class-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.85rem; text-align: center; cursor: pointer; transition: all 0.15s;
+    }
+    .class-card.active { border-color: var(--brand); background: var(--brand-soft); }
+    .class-code { font-family: "JetBrains Mono", monospace; font-size: 1rem; font-weight: 700; color: var(--navy); }
+    .class-role { font-size: 0.74rem; color: var(--ink-2); margin-top: 0.2rem; }
+
+    .progress-bar-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem 1.2rem; margin-bottom: 1.4rem; display: flex; align-items: center;
+      justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .track { flex: 1; min-width: 220px; height: 10px; background: var(--subtle); border-radius: 999px; overflow: hidden; }
+    .track-fill { height: 100%; background: var(--brand); width: 0%; transition: width 0.25s ease; }
+
+    .phase-title {
+      font-size: 1.08rem; font-weight: 800; color: var(--navy);
+      margin: 1.5rem 0 0.75rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .phase-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.52rem; border-radius: 5px;
+      background: var(--navy-soft); color: var(--navy); text-transform: uppercase;
+    }
+    .phase-badge.sprint { background: var(--amber-soft); color: var(--amber); }
+
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 760px; }
+    th, td { padding: 0.78rem 0.9rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--subtle); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); }
+    tr:last-child td { border-bottom: none; }
+    tr.done-row { background: hsl(158, 45%, 97%); }
+    .chk { width: 18px; height: 18px; accent-color: var(--brand); cursor: pointer; }
+    .exam-link { color: var(--brand); font-weight: 700; font-family: "JetBrains Mono", monospace; font-size: 0.8rem; }
+
+    .tactics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-top: 1.5rem; }
+    .tactic { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; }
+    .tactic h3 { font-size: 0.92rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
+    .tactic p { font-size: 0.82rem; color: var(--ink-2); }
+
+    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 1.35rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    @media (max-width: 900px) {
+      .class-grid { grid-template-columns: repeat(3, 1fr); }
+      .tactics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo">TMĐ</div>
+        <div>
+          <div class="brand-name">mysteam.education · Lịch bồi dưỡng 12+4 tuần</div>
+          <div class="brand-sub">TT GDNN–GDTX Thủ Đức · Đội tuyển HSG Tin học 12 TP.HCM</div>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Kho 06 bộ đề</a>
+        <a href="exams.html">Phòng đề 30 bài</a>
+        <a href="roadmap.html" class="active">Lịch 12+4 tuần</a>
+        <a href="themis-guide.html">Chuẩn Themis 1.9</a>
+        <a href="assistant-embed.html">Trợ lý thầy Điệp</a>
+        <a href="xp-widget.html">Ghi nhận TMD-XP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <div class="eyebrow">Lộ trình thực học – thực hành · 28/09/2026 → 26/01/2027</div>
+      <h1>Kế hoạch Bồi dưỡng 12 Tuần Nền tảng + 4 Tuần Nước rút</h1>
+      <p>
+        Áp dụng cho <strong>6 lớp trọng điểm Luồng 1</strong> (<code>10A3, 10A5, 11A4, 12A2, 12T2, 12T3</code> – GVCN lớp 10A5)
+        tại TT GDNN–GDTX Thủ Đức. Chọn lớp của em bên dưới để theo dõi tiến độ tích chọn từng tuần (tự lưu trên trình duyệt).
+      </p>
+    </section>
+
+    <section aria-label="Chọn lớp theo dõi lộ trình">
+      <div class="class-grid" id="class-grid"></div>
+      <div class="progress-bar-box">
+        <div>
+          <strong id="selected-class-label">Lớp 12T2 – Đội tuyển nòng cốt 12</strong>
+          <div style="font-size:0.8rem;color:var(--muted);" id="selected-class-note">Mục tiêu: Hoàn thành trọn 06 bộ đề 120p &amp; giải cấp TP.HCM</div>
+        </div>
+        <div class="track" aria-label="Tiến độ hoàn thành 16 tuần"><div class="track-fill" id="progress-fill"></div></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.9rem;" id="progress-text">0/16 tuần (0%)</div>
+      </div>
+    </section>
+
+    <h2 class="phase-title"><span class="phase-badge">Giai đoạn 1</span> 12 Tuần Nền tảng &amp; Chuyên sâu (28/09/2026 – 20/12/2026 · 144 tiết)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:48px;">Xong</th>
+            <th style="width:140px;">Tuần &amp; Thời gian</th>
+            <th style="width:210px;">Chủ đề trọng tâm</th>
+            <th>Kỹ thuật cốt lõi (Python 3.10+ / C++17)</th>
+            <th style="width:185px;">Bài chuẩn &amp; Đề thi</th>
+          </tr>
+        </thead>
+        <tbody id="phase1-body"></tbody>
+      </table>
+    </div>
+
+    <h2 class="phase-title"><span class="phase-badge sprint">Giai đoạn 2</span> 4 Tuần Nước rút về đích 26/01/2027 (21/12/2026 – 24/01/2027)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:48px;">Xong</th>
+            <th style="width:140px;">Tuần &amp; Thời gian</th>
+            <th style="width:210px;">Mục tiêu nước rút</th>
+            <th>Hoạt động thực chiến phòng máy &amp; Themis 1.9</th>
+            <th style="width:185px;">Đầu ra &amp; TMD-XP</th>
+          </tr>
+        </thead>
+        <tbody id="phase2-body"></tbody>
+      </table>
+    </div>
+
+    <section class="tactics-grid" aria-label="Chiến thuật phân bổ 120 phút">
+      <div class="tactic">
+        <h3>Phút 00–50 · Chắc chắn 12,0 điểm</h3>
+        <p>Đọc nhanh 4 bài (5p) → dứt điểm <strong>Bài 1 (6,0đ · 20p)</strong> và <strong>Bài 2 (6,0đ · 25p)</strong> bằng Fast I/O. Kiểm tra biên N=1, K=0, số âm.</p>
+      </div>
+      <div class="tactic">
+        <h3>Phút 50–110 · Bứt phá Giải Nhì / Nhất</h3>
+        <p>Dành <strong>35p cho Bài 3 (5,0đ)</strong> và <strong>30p cho Bài 4 (3,0đ)</strong>. Nếu bí Subtask cuối sau 15p, cài ngay vét cạn / DP O(N²) lấy trọn 60% điểm trước.</p>
+      </div>
+      <div class="tactic">
+        <h3>Phút 110–120 · Khóa lỗi mất điểm oan</h3>
+        <p>Chạy lại ví dụ đề bài cho cả 4 tệp <code>BAI1.PY..BAI4.PY</code>, xóa lệnh <code>print</code> debug, xác nhận đúng định dạng <code>BAI*.INP/OUT</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>XMasterAI TMĐ</strong> · Lộ trình bồi dưỡng HSG Tin học 12 TP.HCM (9763/KH-SGDĐT) · Ngày thi chính thức: <strong>26/01/2027</strong></p>
+    <p style="margin-top:0.35rem;font-size:0.75rem;">Quản trị tên miền &amp; Google Workspace: <strong>mysteam.education</strong> · Liên hệ: <a href="mailto:admin@mysteam.education" style="text-decoration:underline;">admin@mysteam.education</a></p>
+  </footer>
+
+  <script>
+    const CLASSES = [
+      { code: "12T2", role: "Đội tuyển chính 12", note: "Mục tiêu: AC 06 bộ đề (≥16,0/20,0đ), Giải Nhì – Ba TP.HCM" },
+      { code: "12T3", role: "Đội tuyển chính 12", note: "Mục tiêu: AC 06 bộ đề (≥14,0/20,0đ), Giải Ba – Nhì TP.HCM" },
+      { code: "12A2", role: "Nòng cốt Tin 12", note: "Mục tiêu: Vững Bài 1–2 (12,0đ) & Subtask DP/Đồ thị (≥13,5đ)" },
+      { code: "11A4", role: "Nguồn kế cận 11", note: "Mục tiêu: Chinh phục Bài 1–2 & DP cơ bản, thi thử DE-01..DE-04" },
+      { code: "10A5", role: "Lớp GVCN · Nguồn 10", note: "Mục tiêu: Làm chủ Python Fast I/O, Số học, Chuỗi & Two Pointers" },
+      { code: "10A3", role: "Nguồn năng khiếu 10", note: "Mục tiêu: Hoàn thiện nền tảng Python 3 & Tư duy thuật toán Bài 1–2" }
+    ];
+
+    const PHASE1 = [
+      ["W01", "Tuần 1<br>28/09–04/10", "Số học & Lý thuyết số", "Sàng Eratosthenes bytearray O(N log log N), sàng SPF tổng ước, GCD/LCM, lũy thừa nhanh pow(a,b,m).", "DE-01/B1 · DE-03/B1 · DE-04/B1"],
+      ["W02", "Tuần 2<br>05/10–11/10", "Xâu, Mảng đếm & Prefix Sum", "Bảng đếm 26/128 ASCII, ghép xâu đối xứng, Prefix Sum modulo K chuẩn hóa số dư âm, Fast I/O.", "DE-02/B1 · DE-03/B2 · DE-05/B1"],
+      ["W03", "Tuần 3<br>12/10–18/10", "Two Pointers & Sliding Window", "Khử vòng lặp O(N²) xuống O(N) / O(N log N), cửa sổ trượt độ dài cố định và biến thiên.", "DE-01/B2 · DE-04/B2"],
+      ["W04", "Tuần 4<br>19/10–25/10", "Tham lam (Greedy) & Thi thử 1", "Lập lịch hoạt động (Activity Selection), sắp xếp tùy biến key=lambda, thi thử chuẩn 120 phút.", "DE-02/B2 · Thi thử DE-01"],
+      ["W05", "Tuần 5<br>26/10–01/11", "Chặt nhị phân trên kết quả", "Thiết kế hàm đơn điệu check(mid), bài toán phân tải máy chủ & khoảng cách trạm sạc lớn nhất.", "DE-05/B2 · DE-06/B2"],
+      ["W06", "Tuần 6<br>02/11–08/11", "Quy hoạch động 1D & Balo", "0/1 Knapsack mảng cuộn 1 chiều O(W), Subset Sum chia kẹo tối ưu bitmask Python (dp |= dp << x).", "DE-02/B3 · DE-04/B3"],
+      ["W07", "Tuần 7<br>09/11–15/11", "DP 2D lưới & Xâu (LCS)", "DP 2 trạng thái có khuếch đại, DP lưới có vật cản mod 10^9+7, Bit-Parallel LCS O(N²/64).", "DE-01/B3 · DE-03/B3 · DE-05/B3"],
+      ["W08", "Tuần 8<br>16/11–22/11", "Đồ thị: BFS/DFS & 2 phía", "Danh sách kề, BFS khử đệ quy bằng deque tránh tràn stack, đếm liên thông, tô màu 2 phía.", "DE-01/B4 · DE-04/B4 · DE-02"],
+      ["W09", "Tuần 9<br>23/11–29/11", "Dijkstra & Đồ thị trạng thái", "Dijkstra Priority Queue (heapq), đếm số đường đi ngắn nhất, đồ thị phân tầng dist[u][0/1].", "DE-02/B4 · DE-06/B4"],
+      ["W10", "Tuần 10<br>30/11–06/12", "Cây khung Kruskal & DSU", "DSU Path Compression + Union by Size, Kruskal O(M log M), ứng dụng DSU giải Minimax Path.", "DE-03/B4 · DE-05/B4 · DE-03"],
+      ["W11", "Tuần 11<br>07/12–13/12", "LIS O(N log N) & Fenwick BIT", "Nén tọa độ (Coordinate Compression), 2 cây Fenwick truy vấn Max tiền tố, chiến lược ăn Subtask.", "DE-06/B3 · Thi thử DE-04"],
+      ["W12", "Tuần 12<br>14/12–20/12", "Thi thử Themis 1.9 (120 phút)", "Chấm tự động Themis 1.9 (TL Factor 2.5x), phân tích lỗi biên & rèn tốc độ viết code sạch.", "Thi thử DE-05 (120p)"]
+    ];
+
+    const PHASE2 = [
+      ["W13", "Tuần 13<br>21/12–27/12", "Chuẩn hóa Template 5 phút", "Gõ lại bộ 8 mẫu chuẩn Python (Sàng, 2-Ptr, BS, Knapsack, LCS, BFS, Dijkstra, DSU/BIT) < 5p/mẫu.", "Ôn lỗi DE-01..DE-03"],
+      ["W14", "Tuần 14<br>28/12–03/01", "Chữa lỗi cá nhân với AI", "Đưa các bài chưa AC lên Trợ lý thầy Điệp (python-hsg12) để phân tích TLE/WA theo gợi ý Socratic.", "Ôn lỗi DE-04..DE-05"],
+      ["W15", "Tuần 15<br>04/01–10/01", "Tổng duyệt Đề 06 (120 phút)", "Thi thử đóng mạng giống ngày thi thật 26/01/2027, chấm Themis 1.9 đủ 80 test & xếp hạng dự kiến.", "DE-06 · +50 TMD-XP"],
+      ["W16", "Tuần 16<br>11/01–24/01", "Sổ tay chống lỗi & Tâm lý thi", "Tổng kết 10 lỗi thường gặp (tên file, tràn số, RecursionError), nghỉ ngơi sẵn sàng thi ngày 26/01/2027.", "Chốt đội tuyển TP.HCM"]
+    ];
+
+    let currentClass = localStorage.getItem("boduong_class") || "12T2";
+    function getDoneMap(cls) {
+      try { return JSON.parse(localStorage.getItem("boduong_done_" + cls) || "{}"); }
+      catch { return {}; }
+    }
+    function setDone(cls, weekId, val) {
+      const m = getDoneMap(cls);
+      m[weekId] = val;
+      localStorage.setItem("boduong_done_" + cls, JSON.stringify(m));
+      updateProgress();
+    }
+
+    function renderClasses() {
+      const box = document.getElementById("class-grid");
+      box.innerHTML = CLASSES.map(c => `
+        <div class="class-card ${c.code === currentClass ? "active" : ""}" data-cls="${c.code}">
+          <div class="class-code">${c.code}</div>
+          <div class="class-role">${c.role}</div>
+        </div>
+      `).join("");
+      box.querySelectorAll(".class-card").forEach(el => {
+        el.addEventListener("click", () => {
+          currentClass = el.dataset.cls;
+          localStorage.setItem("boduong_class", currentClass);
+          renderClasses();
+          renderTables();
+        });
+      });
+    }
+
+    function buildRows(list, tbodyId) {
+      const done = getDoneMap(currentClass);
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = list.map(([id, wk, topic, tech, ref]) => {
+        const checked = !!done[id];
+        return `
+          <tr class="${checked ? "done-row" : ""}">
+            <td><input type="checkbox" class="chk" data-wk="${id}" ${checked ? "checked" : ""} aria-label="Hoàn thành ${id}" /></td>
+            <td><strong>${wk}</strong></td>
+            <td><strong>${topic}</strong></td>
+            <td>${tech}</td>
+            <td><span class="exam-link">${ref}</span></td>
+          </tr>
+        `;
+      }).join("");
+      tbody.querySelectorAll(".chk").forEach(inp => {
+        inp.addEventListener("change", (e) => {
+          setDone(currentClass, inp.dataset.wk, inp.checked);
+          inp.closest("tr").classList.toggle("done-row", inp.checked);
+        });
+      });
+    }
+
+    function updateProgress() {
+      const info = CLASSES.find(c => c.code === currentClass) || CLASSES[0];
+      document.getElementById("selected-class-label").textContent = `Lớp ${info.code} – ${info.role}`;
+      document.getElementById("selected-class-note").textContent = info.note;
+      const done = getDoneMap(currentClass);
+      const total = PHASE1.length + PHASE2.length;
+      const count = [...PHASE1, ...PHASE2].filter(([id]) => done[id]).length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById("progress-fill").style.width = pct + "%";
+      document.getElementById("progress-text").textContent = `${count}/${total} tuần (${pct}%)`;
+    }
+
+    function renderTables() {
+      buildRows(PHASE1, "phase1-body");
+      buildRows(PHASE2, "phase2-body");
+      updateProgress();
+    }
+
+    renderClasses();
+    renderTables();
+  </script>
+</body>
+</html>

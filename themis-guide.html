@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn Cấu hình Themis 1.9 &amp; Mẫu Python Fast I/O · XMasterAI TMĐ</title>
+  <meta name="description" content="Hướng dẫn cấu hình phần mềm chấm tự động Themis 1.9, hệ số thời gian Python 2.0x-3.0x, cấu trúc thư mục Test01..Test20 và khung mẫu BAI1.INP/BAI1.OUT." />
+  <link rel="canonical" href="https://mysteam.education/themis-guide.html" />
+  <meta name="author" content="mysteam.education (admin@mysteam.education)" />
+  <meta property="og:site_name" content="mysteam.education" />
+  <meta property="og:url" content="https://mysteam.education/themis-guide.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: hsl(40, 26%, 97%);
+      --surface: #fff;
+      --subtle: hsl(40, 20%, 93%);
+      --code-bg: hsl(215, 28%, 12%);
+      --ink: hsl(218, 30%, 14%);
+      --ink-2: hsl(218, 15%, 36%);
+      --muted: hsl(218, 10%, 52%);
+      --border: hsl(216, 18%, 87%);
+      --brand: hsl(160, 62%, 28%);
+      --brand-hover: hsl(160, 64%, 22%);
+      --brand-soft: hsl(158, 44%, 93%);
+      --navy: hsl(214, 56%, 24%);
+      --amber: hsl(32, 86%, 40%);
+      --amber-soft: hsl(38, 92%, 93%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    code, pre { font-family: "JetBrains Mono", monospace; }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 9px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 0.9rem; }
+    .brand-name { font-weight: 800; font-size: 0.96rem; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); }
+    .nav { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .nav a { font-size: 0.84rem; font-weight: 600; color: var(--ink-2); padding: 0.42rem 0.75rem; border-radius: 7px; }
+    .nav a:hover, .nav a.active { background: var(--brand-soft); color: var(--brand); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    .eyebrow { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); margin-bottom: 0.35rem; }
+    h1 { font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.1rem; font-weight: 800; color: var(--navy); margin-bottom: 0.75rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+    .callout { background: var(--amber-soft); border-left: 4px solid var(--amber); padding: 0.9rem 1rem; border-radius: 8px; font-size: 0.88rem; margin-top: 0.75rem; }
+
+    pre.code-block {
+      background: var(--code-bg); color: hsl(210, 30%, 92%);
+      padding: 1rem 1.1rem; border-radius: 10px; font-size: 0.82rem;
+      overflow-x: auto; line-height: 1.55; position: relative;
+    }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 0.5rem; gap: 0.5rem;
+    }
+    .btn-copy {
+      background: var(--brand); color: #fff; border: none; border-radius: 6px;
+      padding: 0.34rem 0.7rem; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-copy:hover { background: var(--brand-hover); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.4rem; }
+    th, td { padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--subtle); font-size: 0.78rem; text-transform: uppercase; color: var(--ink-2); }
+
+    .checklist { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .checklist li { background: var(--subtle); border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.85rem; }
+
+    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 1.35rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    @media (max-width: 860px) { .grid-2, .checklist { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo">TMĐ</div>
+        <div>
+          <div class="brand-name">mysteam.education · Chuẩn Themis 1.9</div>
+          <div class="brand-sub">Cấu hình chấm thi tự động Python 3 &amp; C++17</div>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Kho 06 bộ đề</a>
+        <a href="exams.html">Phòng đề 30 bài</a>
+        <a href="roadmap.html">Lịch 12+4 tuần</a>
+        <a href="themis-guide.html" class="active">Chuẩn Themis 1.9</a>
+        <a href="assistant-embed.html">Trợ lý thầy Điệp</a>
+        <a href="xp-widget.html">Ghi nhận TMD-XP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="eyebrow">Quy chuẩn chấm thi Sở GD&amp;ĐT TP.HCM (9763/KH-SGDĐT)</div>
+      <h1>Cấu hình Themis 1.9, Hệ số thời gian Python &amp; Mẫu <code>BAI1.INP / BAI1.OUT</code></h1>
+      <p style="font-size:0.92rem;color:var(--ink-2);">
+        Tài liệu chuẩn hóa cho giáo viên coi chấm phòng máy và học viên đội tuyển GDTX sử dụng <strong>Python 3.10+</strong>
+        trên hệ thống chấm tự động <strong>Themis 1.9</strong>.
+      </p>
+      <div class="callout">
+        <strong>Quy tắc công bằng ngôn ngữ Python 3:</strong> Trong Themis 1.9, vào <em>Cấu hình chấm thi → Trình biên dịch (F6)</em>
+        và thiết lập <strong>Time Limit Factor = 2.0x – 3.0x</strong> (khuyến nghị <strong>2.5x</strong>, tức <code>2.5 giây/test</code> so với mốc <code>1.0 giây</code> của C++17).
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. Cấu trúc thư mục chuẩn Themis 1.9</h2>
+        <pre class="code-block">D:\THEMIS_WORKSPACE\
+├── Tasks\
+│   ├── DE01_BAI1\ .. DE01_BAI5\
+│   │   ├── Test01\
+│   │   │   ├── BAI1.INP
+│   │   │   └── BAI1.OUT
+│   │   ├── ...
+│   │   └── Test20\
+│   │       ├── BAI1.INP
+│   │       └── BAI1.OUT
+│   └── ... (30 bài × 20 test = 600 bộ test)
+└── Contestants\
+    └── 12T2_01_NguyenVanA\
+        ├── BAI1.PY
+        ├── BAI2.PY
+        ├── BAI3.PY
+        ├── BAI4.PY
+        └── BAI5.PY</pre>
+      </section>
+
+      <section class="card">
+        <h2>2. Tham số Trình biên dịch (Phím F6) &amp; Barem (<code>5_PROBLEMS_20PTS</code>)</h2>
+        <table>
+          <thead>
+            <tr><th>Ngôn ngữ</th><th>Lệnh cấu hình Themis 1.9</th><th>Hệ số TL</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Python 3</strong><br><code>.py</code></td>
+              <td><code>"C:\Python311\python.exe" "%PATH%%NAME%%EXT%"</code></td>
+              <td><strong>2.0x – 3.0x</strong><br>(khuyên 2.5x)</td>
+            </tr>
+            <tr>
+              <td><strong>C++17</strong><br><code>.cpp</code></td>
+              <td><code>g++.exe -O2 -std=c++17 "%PATH%%NAME%%EXT%" -o "%PATH%%NAME%.exe"</code></td>
+              <td><strong>1.0x</strong><br>(1.0s / test)</td>
+            </tr>
+          </tbody>
+        </table>
+        <table style="margin-top:0.85rem;">
+          <thead>
+            <tr><th>Tệp bài làm</th><th>Số test</th><th>Điểm / test</th><th>Trọng số (Tổng 20,0đ)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>BAI1.PY</code></td><td>20 (Test01..20)</td><td>0,225đ</td><td><strong>4,5đ (22,5%)</strong></td></tr>
+            <tr><td><code>BAI2.PY</code></td><td>20 (Test01..20)</td><td>0,225đ</td><td><strong>4,5đ (22,5%)</strong></td></tr>
+            <tr><td><code>BAI3.PY</code></td><td>20 (Test01..20)</td><td>0,200đ</td><td><strong>4,0đ (20,0%)</strong></td></tr>
+            <tr><td><code>BAI4.PY</code></td><td>20 (Test01..20)</td><td>0,200đ</td><td><strong>4,0đ (20,0%)</strong></td></tr>
+            <tr><td><code>BAI5.PY</code></td><td>20 (Test01..20)</td><td>0,150đ</td><td><strong>3,0đ (15,0%)</strong></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="code-head">
+        <h2 style="margin:0;">3. Khung mẫu Python 3 Fast I/O hỗ trợ kép (<code>BAI1.INP/OUT</code> &amp; <code>stdin/stdout</code>)</h2>
+        <button type="button" class="btn-copy" data-target="py-template">Sao chép khung Python 3</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--ink-2);margin-bottom:0.65rem;">
+        Khung chuẩn tự động nhận diện tệp <code>BAI1.INP</code> khi chấm trên Themis 1.9 và chuyển về <code>sys.stdin</code> khi chạy thử trên <code>montinhoc.vercel.app</code>:
+      </p>
+      <pre class="code-block" id="py-template">import os
+import sys
+
+
+def read_tokens(inp_name: str):
+    if os.path.exists(inp_name):
+        with open(inp_name, "rb") as f:
+            return f.read().split(), True
+    return sys.stdin.buffer.read().split(), False
+
+
+def write_output(out_name: str, text: str, use_file: bool):
+    if use_file:
+        with open(out_name, "w", encoding="utf-8") as f:
+            f.write(text)
+    else:
+        sys.stdout.write(text)
+
+
+def solve():
+    data, use_file = read_tokens("BAI1.INP")
+    if not data:
+        return
+
+    # Ví dụ: Đề 01 - Bài 1 (Q truy vấn [L, R])
+    q = int(data[0])
+    queries = []
+    max_r = 1
+    idx = 1
+    for _ in range(q):
+        l = int(data[idx]); r = int(data[idx + 1])
+        idx += 2
+        queries.append((l, r))
+        if r > max_r:
+            max_r = r
+
+    # TODO: Cài đặt thuật toán tối ưu O(M log log M + Q) và ghi kết quả 1 lần
+    out = [f"{l} {r}" for l, r in queries]
+    write_output("BAI1.OUT", "\n".join(out) + "\n", use_file)
+
+
+if __name__ == "__main__":
+    solve()</pre>
+    </section>
+
+    <section class="card">
+      <div class="code-head">
+        <h2 style="margin:0;">4. Bộ dữ liệu kiểm thử mẫu <code>BAI1.INP</code> / <code>BAI1.OUT</code> (Đề 01 – Test01)</h2>
+        <button type="button" class="btn-copy" data-target="sample-inp">Sao chép BAI1.INP</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.35rem;">BAI1.INP</div>
+          <pre class="code-block" id="sample-inp">3
+1 20
+20 30
+10 15</pre>
+        </div>
+        <div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:0.35rem;">BAI1.OUT (Đáp án chuẩn)</div>
+          <pre class="code-block">5
+2
+1</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Checklist 6 lỗi kinh điển cần kiểm tra trước khi nộp bài</h2>
+      <ul class="checklist">
+        <li><strong>1. Sai tên tệp:</strong> Phải đặt đúng <code>BAI1.PY</code> .. <code>BAI4.PY</code> (không có dấu cách, không đặt <code>bai_1.py</code>).</li>
+        <li><strong>2. Quên Fast I/O:</strong> Tuyệt đối không gọi <code>input()</code> trong vòng lặp khi <code>N ≥ 10^4</code>.</li>
+        <li><strong>3. In thừa dòng debug:</strong> Xóa mọi lệnh <code>print("Nhap N:")</code> hoặc <code>print(arr)</code> trước khi nộp.</li>
+        <li><strong>4. Tràn stack đệ quy:</strong> Trên đồ thị <code>N = 10^5</code>, luôn dùng BFS lặp (<code>collections.deque</code>) thay vì DFS đệ quy.</li>
+        <li><strong>5. Sàng chậm bằng list:</strong> Dùng <code>bytearray</code> với lát cắt <code>is_prime[p*p::p]</code> nhanh gấp 6–8 lần vòng lặp thuần.</li>
+        <li><strong>6. Quên trường hợp biên:</strong> Kiểm tra kỹ <code>N = 1</code>, <code>S = T</code>, đồ thị không liên thông (<code>-1</code>), toàn số âm và <code>0^0</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>XMasterAI TMĐ</strong> · Hướng dẫn chấm thi Themis 1.9 chuẩn Kế hoạch 9763/KH-SGDĐT TP.HCM</p>
+    <p style="margin-top:0.35rem;font-size:0.75rem;">Quản trị tên miền &amp; Google Workspace: <strong>mysteam.education</strong> · Liên hệ: <a href="mailto:admin@mysteam.education" style="text-decoration:underline;">admin@mysteam.education</a></p>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".btn-copy").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.target);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent);
+          const old = btn.textContent;
+          btn.textContent = "Đã sao chép!";
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        } catch {
+          btn.textContent = "Hãy bôi đen & Ctrl+C";
+        }
+      });
+    });
+  </script>
+<script>
+(function(){
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    var h = document.querySelector("header.topbar");
+    if (h) h.style.display = "none";
+  }
+})();
+</script>
+</body>
+</html>

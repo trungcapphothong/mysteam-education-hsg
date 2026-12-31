@@ -31,7 +31,16 @@
 
 ---
 
-## 3. Tái sinh 600 bộ test chuẩn Themis 1.9
+## 3. Giải trọn bộ 06 đề trên Google Colab (07 Sổ tay `.ipynb` – Mở 1-Click)
+
+Xem mục lục đầy đủ tại [`colab-notebooks/README.md`](./colab-notebooks/README.md) hoặc bấm mở trực tiếp trên Google Colab:
+- **Sổ tay Tổng quan, 8 Template & Mini-Judge:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/00_HUONG_DAN_COLAB_VA_THEMIS_HSG12_TPHCM.ipynb)
+- **Đề 01** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/01_Giai_De_01_HSG12_TPHCM.ipynb) · **Đề 02** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/02_Giai_De_02_HSG12_TPHCM.ipynb) · **Đề 03** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/03_Giai_De_03_HSG12_TPHCM.ipynb)
+- **Đề 04** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/04_Giai_De_04_HSG12_TPHCM.ipynb) · **Đề 05** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/05_Giai_De_05_HSG12_TPHCM.ipynb) · **Đề 06 (Thi thử 26/01/2027)** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/06_Giai_De_06_Thi_Thu_26_01_2027.ipynb)
+
+---
+
+## 4. Tái sinh 600 bộ test chuẩn Themis 1.9
 
 ```bash
 cd themis-workspace

@@ -1,562 +1,565 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bồi dưỡng HSG Tin học 12 TP.HCM (NH 2026–2027) · XMasterAI TMĐ</title>
-  <meta name="description" content="Cổng Bồi dưỡng & Hỗ trợ Học viên đạt tiêu chuẩn cao (HSG Tin học 12 cấp TP.HCM – NH 2026–2027) chuẩn Kế hoạch 9763/KH-SGDĐT: 120 phút, 04 bài 6.0-6.0-5.0-3.0, Python 3, Themis 1.9." />
-  <link rel="canonical" href="https://mysteam.education/" />
-  <meta name="author" content="mysteam.education (admin@mysteam.education)" />
-  <meta property="og:site_name" content="mysteam.education" />
-  <meta property="og:url" content="https://mysteam.education/" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mysteam.education · Cổng Bồi dưỡng HSG Tin học 12 TP.HCM (NH 2026–2027)</title>
+  <meta name="description" content="Cổng Google Sites boduonghocvien & mysteam.education — 06 bộ đề chuẩn TP.HCM, 06 đề mở rộng 6 tỉnh (23 bài), Widget chạy tay từng dòng Python 3, 09 sổ tay Google Colab và Bộ tài liệu Dạy - Ra đề - Chấm." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: hsl(40, 26%, 97%);
-      --surface: hsl(0, 0%, 100%);
-      --subtle: hsl(40, 20%, 93%);
-      --ink: hsl(218, 30%, 14%);
-      --ink-2: hsl(218, 15%, 36%);
-      --muted: hsl(218, 10%, 52%);
-      --border: hsl(216, 18%, 87%);
-      --border-strong: hsl(216, 18%, 75%);
-      --brand: hsl(160, 62%, 28%);
-      --brand-hover: hsl(160, 64%, 22%);
-      --brand-soft: hsl(158, 44%, 93%);
-      --navy: hsl(214, 56%, 24%);
-      --navy-soft: hsl(214, 50%, 94%);
-      --amber: hsl(32, 86%, 40%);
-      --amber-soft: hsl(38, 92%, 93%);
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --bg-page: hsl(40, 25%, 97%);
+      --bg-surface: #ffffff;
+      --ink-primary: #132030;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --brand: #0f766e;
+      --brand-hover: #0d5f59;
+      --brand-soft: #ecfdf5;
+      --amber: #c26d0a;
+      --navy: #1e3a5f;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-primary);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    code, .mono { font-family: "JetBrains Mono", monospace; }
+    code { font-family: "JetBrains Mono", monospace; font-size: 0.9em; }
 
-    .topbar {
-      background: var(--surface);
+    .ticker {
+      background: #0f2942;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+    .ticker-in {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ticker strong { color: #fbbf24; }
+    .ticker a { color: #5eead4; font-weight: 700; }
+
+    .site-nav {
+      background: #fff;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
-    .topbar-inner {
-      max-width: 1220px;
+    body.embed-mode .ticker,
+    body.embed-mode .site-nav { display: none; }
+    .nav-in {
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 12px 20px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 0.75rem; }
-    .brand-logo {
-      width: 38px; height: 38px; border-radius: 9px;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 9px;
       background: var(--brand); color: #fff;
-      display: grid; place-items: center; font-weight: 800; font-size: 0.9rem;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
     }
-    .brand-name { font-weight: 800; font-size: 0.96rem; line-height: 1.2; }
-    .brand-sub { font-size: 0.76rem; color: var(--muted); }
+    .brand-title { font-weight: 800; font-size: 15px; }
+    .brand-sub { font-size: 12px; color: var(--ink-muted); }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; font-weight: 600; color: var(--ink-secondary); }
+    .nav-links a:hover { color: var(--brand); }
 
-    .nav {
-      display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;
-    }
-    .nav a {
-      font-size: 0.84rem; font-weight: 600; color: var(--ink-2);
-      padding: 0.42rem 0.75rem; border-radius: 7px; transition: background 0.15s, color 0.15s;
-    }
-    .nav a:hover, .nav a.active { background: var(--brand-soft); color: var(--brand); }
-
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
-
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.85rem;
-      box-shadow: var(--shadow);
+    .wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px 20px 54px;
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .wrap { grid-template-columns: 1fr; }
+    }
+    .main-col { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(130deg, #0b3b3c 0%, #124e5e 52%, #1d3557 100%);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+      gap: 20px;
       align-items: center;
-      margin-bottom: 1.75rem;
     }
-    .eyebrow {
-      font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--brand); margin-bottom: 0.45rem;
-    }
-    h1 {
-      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
-      font-weight: 800; letter-spacing: -0.025em; line-height: 1.22;
-      margin-bottom: 0.7rem;
-    }
-    .hero p { font-size: 0.94rem; color: var(--ink-2); max-width: 64ch; }
-    .spec-row {
-      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem;
-    }
-    .chip {
-      background: var(--subtle); border: 1px solid var(--border);
-      border-radius: 6px; padding: 0.3rem 0.65rem;
-      font-size: 0.8rem; font-weight: 600; color: var(--ink);
-    }
-
-    .countdown-card {
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-    }
-    .cd-title {
-      font-size: 0.78rem; font-weight: 700; color: var(--navy);
-      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.65rem;
-    }
-    .cd-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;
-      margin-bottom: 0.85rem;
-    }
-    .cd-cell {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 0.55rem 0.35rem; text-align: center;
-    }
-    .cd-num {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.15;
-    }
-    .cd-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 600; margin-top: 0.15rem; }
-
-    .sim-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
-      padding-top: 0.8rem; border-top: 1px solid var(--border); flex-wrap: wrap;
-    }
-    .sim-clock {
-      font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 1.05rem;
-      color: var(--ink);
-    }
-
+    @media (max-width: 780px) { .hero-top { grid-template-columns: 1fr; } .hero { padding: 20px; } }
+    .hero-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #99f6e4; margin-bottom: 6px; }
+    .hero h1 { font-size: clamp(22px, 3vw, 31px); font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .hero p { font-size: 14.5px; color: #dbeafe; }
+    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-      padding: 0.5rem 0.9rem; border-radius: 7px; font-size: 0.84rem; font-weight: 600;
-      cursor: pointer; border: 1px solid transparent; transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 15px; border-radius: 9px; font-weight: 700; font-size: 13.5px;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease;
     }
-    .btn-primary { background: var(--brand); color: #fff; }
-    .btn-primary:hover { background: var(--brand-hover); }
-    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
-    .btn-outline:hover { background: var(--subtle); }
-    .btn-sm { padding: 0.36rem 0.68rem; font-size: 0.78rem; }
+    .btn-gold { background: #f59e0b; color: #111827; }
+    .btn-gold:hover { background: #fbbf24; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.26); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+    .btn-brand { background: var(--brand); color: #fff; }
+    .btn-brand:hover { background: var(--brand-hover); }
+    .btn-outline { background: #fff; border-color: #cbd5e1; color: var(--ink-primary); }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
 
-    .matrix-strip {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem;
-      margin-bottom: 1.75rem;
+    .countdown-box {
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
     }
-    .matrix-item {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1rem;
-    }
-    .matrix-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 0.35rem;
-    }
-    .matrix-badge {
-      font-size: 0.74rem; font-weight: 700; padding: 0.16rem 0.5rem;
-      border-radius: 4px; background: var(--navy-soft); color: var(--navy);
-    }
-    .matrix-pts { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--brand); font-size: 0.9rem; }
-    .matrix-item h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.25rem; }
-    .matrix-item p { font-size: 0.8rem; color: var(--ink-2); }
+    .cd-title { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #99f6e4; font-weight: 700; }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .cd-cell { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 8px 4px; }
+    .cd-num { font-size: 20px; font-weight: 800; font-family: "JetBrains Mono", monospace; }
+    .cd-lbl { font-size: 10.5px; color: #cbd5e1; }
 
+    .stats-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .stats-4 { grid-template-columns: repeat(2, 1fr); } }
+    .stat-tile {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-val { font-size: 20px; font-weight: 800; }
+    .stat-lbl { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+
+    /* Sections */
+    section { scroll-margin-top: 76px; }
     .sec-head {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 0.85rem; flex-wrap: wrap; margin-bottom: 1rem;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+      border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-bottom: 16px;
     }
-    .sec-head h2 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.015em; }
-    .filter-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .pill {
-      padding: 0.36rem 0.72rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
-      cursor: pointer;
-    }
-    .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .sec-head h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.015em; }
+    .sec-head p { font-size: 13.5px; color: var(--ink-secondary); margin-top: 3px; }
 
-    .exam-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 1.15rem; margin-bottom: 2rem;
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 740px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
     }
-    .exam-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.25rem; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 0.75rem;
+    .card-hd {
+      background: linear-gradient(120deg, #164e63, #1e3a5f);
+      color: #fff; padding: 13px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .exam-tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.05em;
-      padding: 0.18rem 0.52rem; border-radius: 5px;
-      background: var(--brand-soft); color: var(--brand);
-    }
-    .exam-tag.capstone { background: var(--amber-soft); color: var(--amber); }
-    .exam-title { font-size: 1.02rem; font-weight: 700; margin-top: 0.3rem; }
-    .exam-sub { font-size: 0.82rem; color: var(--ink-2); }
-    .prob-list {
-      list-style: none; border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border); padding: 0.65rem 0;
-      display: flex; flex-direction: column; gap: 0.38rem;
-    }
-    .prob-list li {
-      display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.83rem;
-    }
-    .prob-pts {
-      font-family: "JetBrains Mono", monospace; font-size: 0.75rem; font-weight: 700;
-      background: var(--subtle); padding: 0.1rem 0.42rem; border-radius: 4px; color: var(--ink-2);
-      white-space: nowrap;
-    }
-    .card-actions {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 0.5rem; margin-top: auto; flex-wrap: wrap;
+    .card-hd.capstone { background: linear-gradient(120deg, #9a3412, #c26d0a); }
+    .card-hd.ext { background: linear-gradient(120deg, #0f766e, #115e59); }
+    .card-hd h3 { font-size: 15.5px; font-weight: 700; }
+    .card-hd-sub { font-size: 12px; color: rgba(255,255,255,0.82); }
+    .badge { background: rgba(255,255,255,0.18); padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .card-bd { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .plist { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+    .plist li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted #e2e8f0; padding-bottom: 4px; }
+    .plist li:last-child { border-bottom: none; padding-bottom: 0; }
+    .pts { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--brand); font-size: 12.5px; white-space: nowrap; }
+    .card-ft {
+      margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; color: var(--ink-muted);
     }
 
-    .quick-hub {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem;
+    .tracer-iframe {
+      width: 100%; height: 670px; border: 1px solid var(--border);
+      border-radius: 16px; background: #fff; box-shadow: var(--shadow-md);
     }
-    .hub-tile {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.1rem;
-      display: flex; flex-direction: column; gap: 0.35rem;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .hub-tile:hover { transform: translateY(-2px); border-color: var(--brand); }
-    .hub-tile strong { font-size: 0.92rem; color: var(--ink); }
-    .hub-tile span { font-size: 0.8rem; color: var(--ink-2); }
 
+    .cmp-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .cmp-box.bad { background: #fffafa; border-color: #fecaca; }
+    .cmp-box.good { background: #f4fdf9; border-color: #99f6e4; }
+    .cmp-title { font-size: 15.5px; font-weight: 800; margin-bottom: 10px; }
+    .cmp-box.bad .cmp-title { color: #b91c1c; }
+    .cmp-box.good .cmp-title { color: #0f766e; }
+    .cmp-ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--ink-secondary); }
+    .chat-box { margin-top: 14px; background: #fff; border: 1px solid #ccfbf1; border-radius: 11px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .bubble { max-width: 90%; padding: 8px 11px; border-radius: 10px; font-size: 13px; }
+    .bubble.st { align-self: flex-end; background: #e0f2fe; color: #0c4a6e; }
+    .bubble.ai { align-self: flex-start; background: #ecfdf5; color: #064e3b; border: 1px solid #a7f3d0; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 760px) { .grid-3 { grid-template-columns: 1fr; } }
+    .kit { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 16px; box-shadow: var(--shadow-sm); }
+    .kit-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brand); margin-bottom: 4px; }
+    .kit h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .kit p { font-size: 13px; color: var(--ink-secondary); }
+
+    .faq { display: flex; flex-direction: column; gap: 9px; }
+    details.faq-it { background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 13px 16px; }
+    details.faq-it summary { font-weight: 700; font-size: 14.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.faq-it summary::after { content: "+"; color: var(--brand); font-size: 18px; font-weight: 700; }
+    details.faq-it[open] summary::after { content: "−"; }
+    details.faq-it p { margin-top: 8px; font-size: 13.5px; color: var(--ink-secondary); }
+
+    /* Sticky Sidebar */
+    .sidebar { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 14px; }
+    .sb-card { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
+    .sb-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 10px; }
+    .toc { display: flex; flex-direction: column; gap: 4px; }
+    .toc a { font-size: 13px; color: var(--ink-secondary); padding: 6px 9px; border-radius: 7px; border-left: 3px solid transparent; }
+    .toc a:hover { background: #f1f5f9; color: var(--ink-primary); }
+    .toc a.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; border-left-color: var(--brand); }
+    .sb-links { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; }
+    .sb-links a { color: var(--navy); font-weight: 600; }
+    .sb-links a:hover { color: var(--brand); text-decoration: underline; }
     footer {
-      border-top: 1px solid var(--border); background: var(--surface);
-      padding: 1.35rem 1.25rem; text-align: center; font-size: 0.8rem; color: var(--muted);
-    }
-
-    @media (max-width: 920px) {
-      .hero, .matrix-strip, .quick-hub { grid-template-columns: 1fr; }
+      border-top: 1px solid var(--border);
+      background: #fff;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-secondary);
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <div class="brand-logo">TMĐ</div>
+  <div class="ticker">
+    <div class="ticker-in">
+      <span>Kỳ thi HSG Tin học 12 TP.HCM (KH 9763/KH-SGDĐT) · Ngày thi: <strong>26/01/2027</strong> · 120 phút · Themis 1.9</span>
+      <a href="https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/08_Bo_De_Luyen_Tap_Mo_Rong_6_Tinh_23_Bai_HSG12_TPHCM.ipynb" target="_blank" rel="noreferrer">Mở Google Colab 23 bài mở rộng →</a>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="nav-in">
+      <a href="#tong-quan" class="brand">
+        <div class="brand-mark">TMĐ</div>
         <div>
-          <div class="brand-name">mysteam.education · HSG Tin học 12 TP.HCM</div>
+          <div class="brand-title">mysteam.education · boduonghocvien</div>
           <div class="brand-sub">XMasterAI TMĐ · Thầy Trương Minh Điệp · TT GDNN–GDTX Thủ Đức</div>
         </div>
       </a>
-      <nav class="nav" aria-label="Điều hướng cổng mysteam.education">
-        <a href="index.html" class="active">Kho 06 bộ đề</a>
-        <a href="exams.html">Phòng đề 30 bài</a>
-        <a href="roadmap.html">Lịch 12+4 tuần</a>
-        <a href="themis-guide.html">Chuẩn Themis 1.9</a>
-        <a href="assistant-embed.html">Trợ lý thầy Điệp</a>
-        <a href="xp-widget.html">Ghi nhận TMD-XP</a>
+      <nav class="nav-links">
+        <a href="#kho-6-de">06 Đề TP.HCM</a>
+        <a href="#chay-tay-python">Chạy tay Python 3</a>
+        <a href="#mo-rong-6-tinh">23 Bài mở rộng</a>
+        <a href="./roadmap.html">Lịch 12+4 tuần</a>
+        <a href="./themis-guide.html">Themis 1.9</a>
+        <a href="./assistant-embed.html">Trợ lý AI</a>
+        <a href="./xp-widget.html">TMD-XP</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Kế hoạch 9763/KH-SGDĐT (18/09/2026) · Sở GD&amp;ĐT TP.HCM</div>
-        <h1>Cổng Bồi dưỡng &amp; Hỗ trợ Học viên HSG Tin học 12 cấp TP.HCM (NH 2026–2027)</h1>
-        <p>
-          Ngân hàng <strong>06 bộ đề chế độ <code>5_PROBLEMS_20PTS</code></strong> (30 bài toán · 600 bộ test Themis 1.9) dành cho đội tuyển
-          khối GDTX 6 lớp <code>10A3, 10A5, 11A4, 12A2, 12T2, 12T3</code>. Nộp đủ 5 tệp <code>BAI1.PY..BAI5.PY</code>
-          (<strong>Python 3.10+ Fast I/O</strong>), đối chiếu <strong>C++17</strong> và nhận hướng dẫn từng bước từ
-          <strong>Trợ lý thầy Điệp (python-hsg12)</strong>.
-        </p>
-        <div class="spec-row">
-          <span class="chip">Thời gian chuẩn: 120 phút</span>
-          <span class="chip">05 bài · 4,5 – 4,5 – 4,0 – 4,0 – 3,0 (20,0đ)</span>
-          <span class="chip">Python 3.10+ (TL Factor 2.0x–3.0x)</span>
-          <span class="chip">Themis 1.9 · 20 test/bài (600 test)</span>
-        </div>
-      </div>
-
-      <div class="countdown-card">
-        <div class="cd-title">Đếm ngược tới ngày thi chính thức: 26/01/2027</div>
-        <div class="cd-grid" aria-live="polite">
-          <div class="cd-cell"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl">Ngày</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cd-hours">--</div><div class="cd-lbl">Giờ</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cd-mins">--</div><div class="cd-lbl">Phút</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cd-secs">--</div><div class="cd-lbl">Giây</div></div>
-        </div>
-        <div class="sim-bar">
+  <div class="wrap">
+    <main class="main-col">
+      <!-- HERO -->
+      <section class="hero" id="tong-quan">
+        <div class="hero-top">
           <div>
-            <div style="font-size:0.72rem;color:var(--muted);font-weight:600;">Đồng hồ thi thử 120 phút</div>
-            <div class="sim-clock" id="sim-clock">02:00:00</div>
+            <div class="hero-kicker">Kế hoạch 9763/KH-SGDĐT · Sở GD&amp;ĐT TP.HCM · Google Sites boduonghocvien</div>
+            <h1>Hệ sinh thái Bồi dưỡng &amp; Ngân hàng Đề HSG Tin học 12 TP.HCM (NH 2026–2027)</h1>
+            <p>
+              Trọn bộ <strong>06 bộ đề chuẩn Themis 1.9 (30 bài · 600 test)</strong> kết hợp <strong>06 bộ đề luyện tập mở rộng (23 bài tham khảo cấu trúc 6 tỉnh)</strong>, trình <strong>chạy tay từng dòng Python 3</strong> tương tác thật, <strong>09 sổ tay Google Colab</strong> và <strong>Bộ tài liệu Giáo viên (Dạy – Ra đề – Chấm)</strong>.
+            </p>
+            <div class="hero-ctas">
+              <a href="#kho-6-de" class="btn btn-gold">Xem 06 bộ đề TP.HCM ↓</a>
+              <a href="#chay-tay-python" class="btn btn-ghost">Thử chạy tay Python 3</a>
+              <a href="https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/08_Bo_De_Luyen_Tap_Mo_Rong_6_Tinh_23_Bai_HSG12_TPHCM.ipynb" target="_blank" rel="noreferrer" class="btn btn-ghost">Mở Colab 23 bài ↗</a>
+            </div>
           </div>
-          <div style="display:flex;gap:0.4rem;">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-sim-toggle">Bắt đầu 120p</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btn-sim-reset">Đặt lại</button>
+
+          <div class="countdown-box">
+            <div class="cd-title">Đếm ngược ngày thi 26/01/2027</div>
+            <div class="cd-grid">
+              <div class="cd-cell"><div class="cd-num" id="cdD">--</div><div class="cd-lbl">Ngày</div></div>
+              <div class="cd-cell"><div class="cd-num" id="cdH">--</div><div class="cd-lbl">Giờ</div></div>
+              <div class="cd-cell"><div class="cd-num" id="cdM">--</div><div class="cd-lbl">Phút</div></div>
+              <div class="cd-cell"><div class="cd-num" id="cdS">--</div><div class="cd-lbl">Giây</div></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="matrix-strip" aria-label="Cấu trúc 5 bài 20 điểm">
-      <div class="matrix-item">
-        <div class="matrix-head"><span class="matrix-badge">BAI1.PY · 22,5%</span><span class="matrix-pts">4,5đ</span></div>
-        <h3>Số học &amp; Chuỗi</h3>
-        <p>Sàng nguyên tố, GCD/LCM, tổng ước, lũy thừa nhanh, mảng đếm tần suất.</p>
-      </div>
-      <div class="matrix-item">
-        <div class="matrix-head"><span class="matrix-badge">BAI2.PY · 22,5%</span><span class="matrix-pts">4,5đ</span></div>
-        <h3>CTDL &amp; Thuật toán</h3>
-        <p>Two Pointers, Sliding Window, Prefix Sum, Greedy, Chặt nhị phân kết quả.</p>
-      </div>
-      <div class="matrix-item">
-        <div class="matrix-head"><span class="matrix-badge">BAI3.PY · 20,0%</span><span class="matrix-pts">4,0đ</span></div>
-        <h3>Quy hoạch động</h3>
-        <p>DP bảng 2 trạng thái, 0/1 Knapsack, LCS Bit-Parallel, Chia kẹo Bitset, BIT LIS.</p>
-      </div>
-      <div class="matrix-item">
-        <div class="matrix-head"><span class="matrix-badge">BAI4.PY · 20,0%</span><span class="matrix-pts">4,0đ</span></div>
-        <h3>Đồ thị chuyên sâu</h3>
-        <p>BFS liên thông, Tô màu 2 phía, Dijkstra đếm đường / 2 tầng, Minimax, Kruskal.</p>
-      </div>
-      <div class="matrix-item">
-        <div class="matrix-head"><span class="matrix-badge">BAI5.PY · 15,0%</span><span class="matrix-pts">3,0đ</span></div>
-        <h3>CTDL nâng cao</h3>
-        <p>Fenwick Tree (BIT), KMP, Iterative Segment Tree, Online DSU, Prefix Trie.</p>
-      </div>
-    </section>
-
-    <section aria-labelledby="hub-heading">
-      <div class="sec-head">
-        <h2 id="hub-heading">Hub 06 Bộ đề HSG Tin học 12 TP.HCM (30 bài · 600 Test Themis 1.9)</h2>
-        <div class="filter-pills" role="group" aria-label="Lọc bộ đề">
-          <button type="button" class="pill active" data-filter="all">Tất cả (06 đề)</button>
-          <button type="button" class="pill" data-filter="practice">Luyện chuyên đề (Đề 01–05)</button>
-          <button type="button" class="pill" data-filter="capstone">Thi thử 26/01/2027 (Đề 06)</button>
+        <div class="stats-4">
+          <div class="stat-tile"><div class="stat-val">12 bộ đề</div><div class="stat-lbl">06 đề TP.HCM + 06 đề mở rộng</div></div>
+          <div class="stat-tile"><div class="stat-val">53 bài giải</div><div class="stat-lbl">Phân tầng Subtask · 830+ test</div></div>
+          <div class="stat-tile"><div class="stat-val">Py3 · C++17</div><div class="stat-lbl">File I/O Themis 1.9 + Colab</div></div>
+          <div class="stat-tile"><div class="stat-val">AI · 6 lớp</div><div class="stat-lbl">Trợ lý thầy Điệp + kèm 1–1</div></div>
         </div>
-      </div>
+      </section>
 
-      <div class="exam-grid" id="exam-grid"></div>
-    </section>
+      <!-- SECTION 1: 6 TP.HCM EXAMS -->
+      <section id="kho-6-de">
+        <div class="sec-head">
+          <div>
+            <h2>1. Kho 06 Bộ đề Chuẩn HSG 12 TP.HCM (30 bài · 600 test Themis 1.9)</h2>
+            <p>120 phút · 05 bài/đề (4,5 – 4,5 – 4,0 – 4,0 – 3,0đ) · Mở trực tiếp trên Google Colab chỉ 1 cú nhấp</p>
+          </div>
+        </div>
+        <div class="grid-2" id="tphcmGrid"></div>
+      </section>
 
-    <section aria-labelledby="tools-heading">
-      <div class="sec-head">
-        <h2 id="tools-heading">Công cụ đồng bộ hệ sinh thái XMasterAI TMĐ</h2>
+      <!-- SECTION 2: PYTHON TRACER -->
+      <section id="chay-tay-python">
+        <div class="sec-head">
+          <div>
+            <h2>2. Widget "Chạy tay từng dòng Python 3" (Tương tác thật)</h2>
+            <p>Chiếu giảng trực tiếp trên lớp hoặc học viên tự thử nhập dữ liệu để theo dõi biến đổi từng dòng code</p>
+          </div>
+          <a href="./python-tracer.html" target="_blank" rel="noreferrer" class="btn btn-outline">Mở tab riêng ↗</a>
+        </div>
+        <iframe class="tracer-iframe" src="./python-tracer.html?embed=1" title="Widget chạy tay từng dòng Python 3"></iframe>
+      </section>
+
+      <!-- SECTION 3: 6 EXTENDED PROVINCES (23 PROBLEMS) -->
+      <section id="mo-rong-6-tinh">
+        <div class="sec-head">
+          <div>
+            <h2>3. Bộ đề Luyện tập Mở rộng (23 bài · Tham khảo cấu trúc 6 tỉnh 2026–2027)</h2>
+            <p>Toàn bộ 23 bài nguyên tác mức HSG 12 TP.HCM (Python 3 File I/O Themis 1.9) kèm 230 test chấm tự động</p>
+          </div>
+          <a href="https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/08_Bo_De_Luyen_Tap_Mo_Rong_6_Tinh_23_Bai_HSG12_TPHCM.ipynb" target="_blank" rel="noreferrer" class="btn btn-brand">Mở Colab 23 bài ↗</a>
+        </div>
+        <div class="grid-2" id="extGrid"></div>
+      </section>
+
+      <!-- SECTION 4: COMPARISON -->
+      <section id="so-sanh">
+        <div class="sec-head">
+          <div>
+            <h2>4. So sánh phương pháp ôn thi &amp; Trợ lý thầy Điệp AI</h2>
+            <p>Kết hợp chấm máy chuẩn Themis 1.9, chạy tay từng dòng Python 3 và kèm sửa lỗi 1–1</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="cmp-box bad">
+            <div class="cmp-title">✕ Tự ôn rời rạc bằng tài liệu tĩnh</div>
+            <ul class="cmp-ul">
+              <li>✕ Code mẫu thiếu File I/O nên nộp vào Themis 1.9 dễ bị 0 điểm NO OUTPUT.</li>
+              <li>✕ Không có bộ test lớn để phát hiện TLE Python hoặc lỗi tràn biên.</li>
+              <li>✕ Khó hình dung mảng <code>dp</code>, con trỏ <code>i, j</code> hay hàng đợi <code>pq</code> thay đổi ra sao.</li>
+              <li>✕ Hỏi bài trong nhóm đông dễ trôi hoặc chỉ chép lại code giải sẵn.</li>
+            </ul>
+          </div>
+          <div class="cmp-box good">
+            <div class="cmp-title">✓ Hệ sinh thái MySTEAM Education (XMasterAI TMĐ)</div>
+            <ul class="cmp-ul">
+              <li>✓ 100% bài giải có File I/O Themis tự động + chạy kiểm thử ngay trên Google Colab.</li>
+              <li>✓ Phân tích lộ trình ăn điểm từng Subtask + Widget chạy tay từng dòng Python 3.</li>
+              <li>✓ 830+ test thật kiểm chứng tốc độ &amp; độ chính xác trên Python 3.12.</li>
+              <li>✓ Trợ lý thầy Điệp AI (<code>python-hsg12</code>) gợi ý từng bước + cộng 50 TMD-XP.</li>
+            </ul>
+            <div class="chat-box">
+              <div class="bubble st"><strong>Học viên 12T2:</strong> Thầy ơi bài LIS của em nộp test 5 phần tử 1 2 3 4 5 bị ra 4 ạ!</div>
+              <div class="bubble ai"><strong>Trợ lý thầy Điệp:</strong> Em kiểm tra lát cắt mảng đầu vào nhé: input chỉ có 1 số <code>N</code> ở đầu nên phải đọc <code>data[1:n+1]</code> chứ không phải <code>data[2:n+2]</code> (lệch chỉ số bỏ mất <code>A[0]</code>). Sửa xong chạy lại Mini-Judge nhận +50 TMD-XP nhé!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TEACHER KIT -->
+      <section id="tai-lieu-giao-vien">
+        <div class="sec-head">
+          <div>
+            <h2>5. Bộ Tài liệu Trọn gói cho Giáo viên (Dạy · Ra đề · Chấm)</h2>
+            <p>Xuất sẵn định dạng Word (<code>.docx</code>) và gói test Themis 1.9 (<code>.zip</code>) đồng bộ Google Drive <code>admin@mysteam.education</code></p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="kit">
+            <div class="kit-tag">01 · DẠY HỌC</div>
+            <h3>Giáo án 12+4 Tuần (.docx)</h3>
+            <p>Kịch bản giảng dạy chi tiết, hướng dẫn chiếu Widget chạy tay Python 3 trên lớp và kế hoạch phân hóa 6 lớp 10A3, 10A5, 11A4, 12A2, 12T2, 12T3.</p>
+          </div>
+          <div class="kit">
+            <div class="kit-tag">02 · RA ĐỀ</div>
+            <h3>Ngân hàng Đề in phát (.docx)</h3>
+            <p>Ma trận đặc tả KH 9763/KH-SGDĐT và bộ đề in phát học sinh không lộ đáp án gồm 06 đề mở rộng (23 bài) + hướng dẫn trộn ngân hàng 53 bài.</p>
+          </div>
+          <div class="kit">
+            <div class="kit-tag">03 · CHẤM THI</div>
+            <h3>Đáp án Barem (.docx) + 230 Test (.zip)</h3>
+            <p>Lời giải phân tầng Subtask Python 3 File I/O, cấu hình Themis 1.9 (Python TL Factor 2.5x), 230 test `.INP/.OUT` và script chấm hàng loạt.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: FAQ -->
+      <section id="faq">
+        <div class="sec-head">
+          <div>
+            <h2>6. Câu hỏi thường gặp (FAQ)</h2>
+            <p>Giải đáp nhanh về chuẩn thi 120 phút, Google Colab và chấm thi Themis 1.9</p>
+          </div>
+        </div>
+        <div class="faq">
+          <details class="faq-it" open>
+            <summary>Ngân hàng đề có đúng chuẩn Kế hoạch 9763/KH-SGDĐT ngày 18/09/2026 không?</summary>
+            <p>Có. Toàn bộ 06 bộ đề chính thức thiết kế chuẩn 120 phút, 20,0 điểm (5 bài: 4,5 – 4,5 – 4,0 – 4,0 – 3,0), chấm tự động Themis 1.9 với hệ số thời gian Python 3 từ 2.0x đến 3.0x.</p>
+          </details>
+          <details class="faq-it">
+            <summary>Học viên không cài sẵn Python ở nhà có luyện tập được không?</summary>
+            <p>Hoàn toàn được. Chỉ cần bấm mở trực tiếp 09 sổ tay Google Colab từ trang này, học viên có thể gõ code, chạy thử và tự chấm Mini-Judge Themis 1.9 ngay trên trình duyệt web hoặc máy tính bảng.</p>
+          </details>
+          <details class="faq-it">
+            <summary>Nhúng Widget Chạy tay từng dòng Python 3 lên Google Sites khác như thế nào?</summary>
+            <p>Trong Google Sites chọn <strong>Chèn (Insert) → Nhúng (Embed) → Theo URL</strong> và dán đường dẫn <code>https://trungcapphothong.github.io/mysteam-education-hsg/python-tracer.html?embed=1</code>.</p>
+          </details>
+          <details class="faq-it">
+            <summary>Bộ đề mở rộng 6 tỉnh (23 bài) có đáp án và bộ test chấm Themis chưa?</summary>
+            <p>Đã đầy đủ 100%: 23 lời giải Python 3 File I/O Themis 1.9 trên Google Colab 08, 230 bộ test thật `.INP/.OUT` trong gói `04_Bo_Test_Themis19_MoRong_23Bai.zip` và 03 tệp Word Dạy – Ra đề – Chấm.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- STICKY TOC SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-card">
+        <div class="sb-title">Mục lục trang</div>
+        <nav class="toc" id="tocNav">
+          <a href="#tong-quan" class="active">Tổng quan chương trình</a>
+          <a href="#kho-6-de">1. Kho 06 đề TP.HCM (30 bài)</a>
+          <a href="#chay-tay-python">2. Chạy tay từng dòng Python 3</a>
+          <a href="#mo-rong-6-tinh">3. Bộ đề mở rộng 6 tỉnh (23 bài)</a>
+          <a href="#so-sanh">4. So sánh &amp; Trợ lý AI</a>
+          <a href="#tai-lieu-giao-vien">5. Bộ tài liệu Giáo viên</a>
+          <a href="#faq">6. Câu hỏi thường gặp</a>
+        </nav>
       </div>
-      <div class="quick-hub">
-        <a class="hub-tile" href="roadmap.html">
-          <strong>Lịch bồi dưỡng 12 + 4 tuần</strong>
-          <span>Lộ trình chi tiết cho 6 lớp 10A3, 10A5, 11A4, 12A2, 12T2, 12T3 &amp; theo dõi tiến độ.</span>
-        </a>
-        <a class="hub-tile" href="themis-guide.html">
-          <strong>Cấu hình Themis 1.9 &amp; Fast I/O</strong>
-          <span>Hệ số thời gian Python 2.0x–3.0x, lệnh F6 và khung mẫu BAI1.PY..BAI5.PY.</span>
-        </a>
-        <a class="hub-tile" href="assistant-embed.html">
-          <strong>Trợ lý thầy Điệp (python-hsg12)</strong>
-          <span>Gợi ý thuật toán Socratic từng bước, phân tích độ phức tạp, không giải hộ nguyên bài.</span>
-        </a>
-        <a class="hub-tile" href="xp-widget.html">
-          <strong>Ghi nhận +50 TMD-XP thi thử</strong>
-          <span>Nộp biên lai hoàn thành DE-01..DE-06 về sổ cái TMD_XP_LOG và nhận mã tx_id.</span>
-        </a>
+      <div class="sb-card">
+        <div class="sb-title">Lối tắt Google Colab</div>
+        <ul class="sb-links">
+          <li><a href="https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/00_HUONG_DAN_COLAB_VA_THEMIS_HSG12_TPHCM.ipynb" target="_blank" rel="noreferrer">00. Hướng dẫn Colab &amp; Template ↗</a></li>
+          <li><a href="https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/06_Giai_De_06_Thi_Thu_26_01_2027.ipynb" target="_blank" rel="noreferrer">06. Đề thi thử 26/01/2027 ↗</a></li>
+          <li><a href="https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/07_ThamDinh_Va_Giai_5_Bo_De_DOCX_ChuanHoa_HSG12_TPHCM.ipynb" target="_blank" rel="noreferrer">07. 05 Đề DOCX chuẩn hóa ↗</a></li>
+          <li><a href="https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/08_Bo_De_Luyen_Tap_Mo_Rong_6_Tinh_23_Bai_HSG12_TPHCM.ipynb" target="_blank" rel="noreferrer">08. 06 Đề mở rộng (23 bài) ↗</a></li>
+        </ul>
       </div>
-    </section>
-  </main>
+      <div class="sb-card">
+        <div class="sb-title">Phụ trách chuyên môn</div>
+        <div style="font-weight:800;font-size:15px;">Thầy Trương Minh Điệp</div>
+        <p style="font-size:12.5px;color:var(--ink-secondary);margin-top:4px;">TT GDNN–GDTX Thủ Đức · Hệ sinh thái XMasterAI TMĐ · Quản trị: <code>admin@mysteam.education</code></p>
+      </div>
+    </aside>
+  </div>
 
   <footer>
-    <p>
-      <strong>XMasterAI TMĐ</strong> – <em>"Con đường làm chủ. Thực học - Thực hành AI mở rộng."</em> ·
-      Thầy Trương Minh Điệp (TT GDNN–GDTX Thủ Đức) · Liên kết:
-      <a href="https://montinhoc.vercel.app/hsg-tphcm" target="_blank" rel="noreferrer" style="text-decoration:underline;">montinhoc.vercel.app/hsg-tphcm</a> ·
-      <a href="https://thaydiepro.vercel.app" target="_blank" rel="noreferrer" style="text-decoration:underline;">thaydiepro.vercel.app</a>
-    </p>
-    <p style="margin-top:0.35rem;font-size:0.75rem;">Quản trị tên miền &amp; Google Workspace: <strong>mysteam.education</strong> · Liên hệ: <a href="mailto:admin@mysteam.education" style="text-decoration:underline;">admin@mysteam.education</a></p>
+    <strong>mysteam.education · XMasterAI TMĐ</strong> – Thầy Trương Minh Điệp (TT GDNN–GDTX Thủ Đức) · Bồi dưỡng HSG Tin học 12 TP.HCM năm học 2026–2027.
   </footer>
 
   <script>
-    const EXAMS = [
-      {
-        id: "de-01",
-        code: "DE-01",
-        type: "practice",
-        title: "Bộ đề số 01 – Sàng, Two Pointers, DP Bảng, BFS & BIT",
-        sub: "EXAM_MODE=5_PROBLEMS_20PTS · 100 bộ test Themis 1.9",
-        problems: [
-          ["Bài 1: Số siêu nguyên tố mật mã", "4,5đ"],
-          ["Bài 2: Cặp chỉ số ổn định", "4,5đ"],
-          ["Bài 3: Hành trình robot thu năng lượng", "4,0đ"],
-          ["Bài 4: Mạng lưới trạm phát sóng Thủ Đức", "4,0đ"],
-          ["Bài 5: Truy vấn tổng đoạn cập nhật điểm (BIT)", "3,0đ"]
-        ]
-      },
-      {
-        id: "de-02",
-        code: "DE-02",
-        type: "practice",
-        title: "Bộ đề số 02 – GCD, Greedy, Knapsack, Dijkstra & KMP",
-        sub: "EXAM_MODE=5_PROBLEMS_20PTS · 100 bộ test Themis 1.9",
-        problems: [
-          ["Bài 1: Mã đối xứng & Ước chung lớn nhất", "4,5đ"],
-          ["Bài 2: Lập lịch hội thảo STEM", "4,5đ"],
-          ["Bài 3: Balo thiết bị phòng Lab (0/1 Knapsack)", "4,0đ"],
-          ["Bài 4: Đường giao hàng nhanh nhất (Dijkstra)", "4,0đ"],
-          ["Bài 5: Khớp mẫu chuỗi tốc độ cao (KMP)", "3,0đ"]
-        ]
-      },
-      {
-        id: "de-03",
-        code: "DE-03",
-        type: "practice",
-        title: "Bộ đề số 03 – Ước số, Prefix Sum, LCS, Minimax & SegTree",
-        sub: "EXAM_MODE=5_PROBLEMS_20PTS · 100 bộ test Themis 1.9",
-        problems: [
-          ["Bài 1: Tổng ước số & Đồng dư 10^9+7", "4,5đ"],
-          ["Bài 2: Đoạn con chia hết cho K (Prefix Sum)", "4,5đ"],
-          ["Bài 3: Chuỗi gen tương đồng (LCS Bit-Parallel)", "4,0đ"],
-          ["Bài 4: Tuyến cáp chịu tải cực tiểu (Minimax)", "4,0đ"],
-          ["Bài 5: Truy vấn cực tiểu đoạn (Segment Tree)", "3,0đ"]
-        ]
-      },
-      {
-        id: "de-04",
-        code: "DE-04",
-        type: "practice",
-        title: "Bộ đề số 04 – Lũy thừa, Window, Chia kẹo, 2 phía & BIT",
-        sub: "EXAM_MODE=5_PROBLEMS_20PTS · 100 bộ test Themis 1.9",
-        problems: [
-          ["Bài 1: Mã hóa lũy thừa nhanh pow(a,b,m)", "4,5đ"],
-          ["Bài 2: Cửa sổ năng lượng tối ưu", "4,5đ"],
-          ["Bài 3: Chia gói học bổng cân bằng (Bitset)", "4,0đ"],
-          ["Bài 4: Phân nhóm đối kháng (Tô màu 2 phía)", "4,0đ"],
-          ["Bài 5: Đếm số cặp nghịch thế (Fenwick Tree)", "3,0đ"]
-        ]
-      },
-      {
-        id: "de-05",
-        code: "DE-05",
-        type: "practice",
-        title: "Bộ đề số 05 – Mảng đếm, Binary Search, DP 2D, Kruskal & DSU",
-        sub: "EXAM_MODE=5_PROBLEMS_20PTS · 100 bộ test Themis 1.9",
-        problems: [
-          ["Bài 1: Chuẩn hóa mật khẩu & Tần suất ASCII", "4,5đ"],
-          ["Bài 2: Phân bổ máy chủ xử lý (Binary Search)", "4,5đ"],
-          ["Bài 3: Đếm đường đi tránh chướng ngại vật", "4,0đ"],
-          ["Bài 4: Mạng cáp quang liên trường (Kruskal)", "4,0đ"],
-          ["Bài 5: Liên thông động & Kích thước nhóm (DSU)", "3,0đ"]
-        ]
-      },
-      {
-        id: "de-06-thi-thu-tong-hop",
-        code: "DE-06",
-        type: "capstone",
-        title: "Đề thi thử Tổng hợp số 06 – Chuẩn kỳ thi 26/01/2027",
-        sub: "Phân hóa Giải Nhất–Nhì–Ba · 5 bài · 100 bộ test Themis 1.9",
-        problems: [
-          ["Bài 1: Mật mã nguyên tố đối xứng", "4,5đ"],
-          ["Bài 2: Trạm sạc xe điện thông minh", "4,5đ"],
-          ["Bài 3: Dãy con tăng chặt cực đại (2 cây BIT)", "4,0đ"],
-          ["Bài 4: Hành lang an toàn 1 vé giảm nửa", "4,0đ"],
-          ["Bài 5: Bộ máy gợi ý từ khóa tốc độ cao (Trie)", "3,0đ"]
-        ]
+    (function () {
+      if (new URLSearchParams(location.search).get("embed") === "1") {
+        document.body.classList.add("embed-mode");
       }
-    ];
 
-    const grid = document.getElementById("exam-grid");
-    function renderExams(filter) {
-      const items = EXAMS.filter(e => filter === "all" || e.type === filter);
-      grid.innerHTML = items.map(e => `
-        <article class="exam-card">
-          <div>
-            <span class="exam-tag ${e.type === "capstone" ? "capstone" : ""}">
-              ${e.type === "capstone" ? e.code + " · THI THỬ CUỐI KỲ" : e.code + " · CHUẨN 120 PHÚT"}
-            </span>
-            <h3 class="exam-title">${e.title}</h3>
-            <p class="exam-sub">${e.sub}</p>
+      const COLAB = "https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/";
+      const TPHCMS = [
+        { code: "Đề 01", sub: "Sàng nguyên tố · Two Pointers · DP · BFS · BIT", file: "01_Giai_De_01_HSG12_TPHCM.ipynb", items: [["Sàng nguyên tố mật mã", "4,5đ"], ["Đếm cặp Two Pointers", "4,5đ"], ["DP Bảng 2 trạng thái", "4,0đ"], ["Liên thông BFS", "4,0đ"], ["Fenwick Tree (BIT)", "3,0đ"]] },
+        { code: "Đề 02", sub: "Đối xứng & GCD · Greedy · Knapsack · Dijkstra · KMP", file: "02_Giai_De_02_HSG12_TPHCM.ipynb", items: [["Xâu đối xứng & GCD", "4,5đ"], ["Lịch trình Greedy", "4,5đ"], ["0/1 Knapsack", "4,0đ"], ["Dijkstra đếm đường", "4,0đ"], ["Tìm kiếm xâu KMP", "3,0đ"]] },
+        { code: "Đề 03", sub: "SPF · Prefix Sum · LCS Bit-Parallel · DSU · SegTree", file: "03_Giai_De_03_HSG12_TPHCM.ipynb", items: [["Tổng ước số SPF", "4,5đ"], ["Prefix Sum mod K", "4,5đ"], ["LCS Bit-Parallel", "4,0đ"], ["Minimax Path DSU", "4,0đ"], ["Segment Tree RMQ", "3,0đ"]] },
+        { code: "Đề 04", sub: "Lũy thừa nhanh · Sliding Window · Bitset · 2 phía · BIT", file: "04_Giai_De_04_HSG12_TPHCM.ipynb", items: [["Lũy thừa nhanh Mod", "4,5đ"], ["Sliding Window", "4,5đ"], ["Chia kẹo Bitset DP", "4,0đ"], ["Tô màu đồ thị 2 phía", "4,0đ"], ["Đếm nghịch thế BIT", "3,0đ"]] },
+        { code: "Đề 05", sub: "Mảng đếm · Chặt nhị phân · DP 2D · Kruskal · DSU", file: "05_Giai_De_05_HSG12_TPHCM.ipynb", items: [["Mảng đếm ASCII", "4,5đ"], ["Chặt nhị phân máy chủ", "4,5đ"], ["DP 2D vật cản", "4,0đ"], ["Kruskal MST", "4,0đ"], ["Online DSU", "3,0đ"]] },
+        { code: "Đề 06 · Thi thử", cap: true, sub: "Đề tổng hợp chuẩn 26/01/2027 · Phân hóa giải Nhất–Nhì–Ba", file: "06_Giai_De_06_Thi_Thu_26_01_2027.ipynb", items: [["Nguyên tố đối xứng", "4,5đ"], ["Chặt nhị phân trạm sạc", "4,5đ"], ["LIS tối ưu BIT", "4,0đ"], ["Dijkstra 2 tầng", "4,0đ"], ["Prefix Trie", "3,0đ"]] }
+      ];
+
+      const EXTS = [
+        { code: "MR-01 · 3 bài", sub: "Khung 7–7–6đ · Tham khảo Hà Tĩnh", items: [["Đóng gói lô hàng (Binary Search)", "7,0đ"], ["Hành trình thu năng lượng (DP)", "7,0đ"], ["Phục hồi sự cố trạm (DSU ngược)", "6,0đ"]] },
+        { code: "MR-02 · 4 bài", sub: "Khung 5–5–5–5đ · Tham khảo Hải Phòng", items: [["Xâu cân bằng dấu (Stack)", "5,0đ"], ["Số may mắn đặc biệt (Sàng ước)", "5,0đ"], ["Cặp K-chính phương (Hash)", "5,0đ"], ["Dãy tiêu chuẩn (Two Pointers)", "5,0đ"]] },
+        { code: "MR-03 · 3 bài", sub: "Khung 7–7–6đ · Tham khảo Nghệ An", items: [["Số kỳ diệu đối xứng nguyên tố", "7,0đ"], ["Đa dạng hóa giỏ hàng (Window)", "7,0đ"], ["Lắp ráp rô-bốt (Greedy Heap)", "6,0đ"]] },
+        { code: "MR-04 · 4 bài", sub: "Khung 5–5–5–5đ · Tham khảo Quảng Ninh", items: [["Đếm bội đoạn [L, R] (LCM)", "5,0đ"], ["Điều phối chuyển hàng (Greedy)", "5,0đ"], ["Chia dãy K đoạn (Binary Search)", "5,0đ"], ["Trạm sạc xe điện (Dijkstra)", "5,0đ"]] },
+        { code: "MR-05 · 4 bài", sub: "Khung 5–5–5–5đ · Tham khảo Quảng Trị", items: [["Đếm cặp hoa đăng (Hash Map)", "5,0đ"], ["Tổng lợi nhuận giãn cách (DP)", "5,0đ"], ["Chia đôi xâu cân bằng (Prefix)", "5,0đ"], ["Trạm trung chuyển (Dijkstra 2 chiều)", "5,0đ"]] },
+        { code: "MR-06 · 5 bài", sub: "Khung 4,5–4,5–4–4–3đ · Tham khảo Thanh Hóa", items: [["Tổng ước trên đoạn [L, R]", "4,5đ"], ["Ghép đội tình nguyện viên", "4,5đ"], ["Chuỗi ngày nóng lên (Stack)", "4,0đ"], ["Leo bậc thang né ô hỏng (DP)", "4,0đ"], ["Đường huyết mạch (Kruskal)", "3,0đ"]] }
+      ];
+
+      document.getElementById("tphcmGrid").innerHTML = TPHCMS.map((e) => `
+        <article class="card">
+          <div class="card-hd ${e.cap ? "capstone" : ""}">
+            <div><h3>${e.code}</h3><div class="card-hd-sub">${e.sub}</div></div>
+            <span class="badge">${e.cap ? "26/01/2027" : "5 bài · 20đ"}</span>
           </div>
-          <ul class="prob-list">
-            ${e.problems.map(([name, pts]) => `<li><span>${name}</span><span class="prob-pts">${pts}</span></li>`).join("")}
-          </ul>
-          <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="exams.html?exam=${e.id}">Mở đề &amp; Code 120p →</a>
-            <a class="btn btn-outline btn-sm" href="xp-widget.html?exam=${e.code}">Nhận +50 XP</a>
+          <div class="card-bd">
+            <ul class="plist">${e.items.map(([n, p], i) => `<li><span><strong>Bài ${i + 1}:</strong> ${n}</span><span class="pts">${p}</span></li>`).join("")}</ul>
+            <div class="card-ft">
+              <span>120p · 100 test Themis · Py3/C++</span>
+              <a class="btn btn-brand" style="padding:6px 11px;font-size:12px;" href="${COLAB + e.file}" target="_blank" rel="noreferrer">Mở Colab ↗</a>
+            </div>
           </div>
         </article>
       `).join("");
-    }
-    renderExams("all");
 
-    document.querySelectorAll(".pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderExams(btn.dataset.filter);
-      });
-    });
+      const colabExt = COLAB + "08_Bo_De_Luyen_Tap_Mo_Rong_6_Tinh_23_Bai_HSG12_TPHCM.ipynb";
+      document.getElementById("extGrid").innerHTML = EXTS.map((e) => `
+        <article class="card">
+          <div class="card-hd ext">
+            <div><h3>${e.code}</h3><div class="card-hd-sub">${e.sub}</div></div>
+            <span class="badge">20,0đ</span>
+          </div>
+          <div class="card-bd">
+            <ul class="plist">${e.items.map(([n, p], i) => `<li><span><strong>Bài ${i + 1}:</strong> ${n}</span><span class="pts">${p}</span></li>`).join("")}</ul>
+            <div class="card-ft">
+              <span>Python 3 File I/O · 10 test/bài</span>
+              <a class="btn btn-outline" style="padding:5px 10px;font-size:12px;" href="${colabExt}" target="_blank" rel="noreferrer">Luyện trên Colab ↗</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
 
-    // Đếm ngược trực tiếp tới 07:30 ngày 26/01/2027 (GMT+7)
-    const targetMs = new Date("2027-01-26T07:30:00+07:00").getTime();
-    function tickCountdown() {
-      const diff = Math.max(0, targetMs - Date.now());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
-      document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
-    }
-    tickCountdown();
-    setInterval(tickCountdown, 1000);
-
-    // Đồng hồ bấm giờ luyện đề 120 phút
-    let simSec = 120 * 60;
-    let simTimer = null;
-    const simClock = document.getElementById("sim-clock");
-    const simToggle = document.getElementById("btn-sim-toggle");
-    function drawSim() {
-      const h = String(Math.floor(simSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((simSec % 3600) / 60)).padStart(2, "0");
-      const s = String(simSec % 60).padStart(2, "0");
-      simClock.textContent = `${h}:${m}:${s}`;
-      simClock.style.color = simSec <= 900 ? "#b42318" : "var(--ink)";
-    }
-    simToggle.addEventListener("click", () => {
-      if (simTimer) {
-        clearInterval(simTimer); simTimer = null;
-        simToggle.textContent = "Tiếp tục";
-      } else {
-        simToggle.textContent = "Tạm dừng";
-        simTimer = setInterval(() => {
-          if (simSec > 0) { simSec--; drawSim(); }
-          else { clearInterval(simTimer); simTimer = null; simToggle.textContent = "Hết giờ!"; }
-        }, 1000);
+      // Countdown to 2027-01-26 07:30 GMT+7
+      const target = new Date("2027-01-26T07:30:00+07:00").getTime();
+      function tick() {
+        const diff = Math.max(0, target - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById("cdD").textContent = String(d).padStart(2, "0");
+        document.getElementById("cdH").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdM").textContent = String(m).padStart(2, "0");
+        document.getElementById("cdS").textContent = String(s).padStart(2, "0");
       }
-    });
-    document.getElementById("btn-sim-reset").addEventListener("click", () => {
-      clearInterval(simTimer); simTimer = null;
-      simSec = 120 * 60; drawSim();
-      simToggle.textContent = "Bắt đầu 120p";
-    });
+      tick();
+      setInterval(tick, 1000);
+
+      // Scroll-spy for TOC
+      const tocLinks = Array.from(document.querySelectorAll("#tocNav a"));
+      const obs = new IntersectionObserver((entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (vis[0]) {
+          const id = "#" + vis[0].target.id;
+          tocLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+        }
+      }, { rootMargin: "-80px 0px -65% 0px", threshold: 0.05 });
+      tocLinks.forEach((a) => {
+        const sec = document.querySelector(a.getAttribute("href"));
+        if (sec) obs.observe(sec);
+      });
+    })();
   </script>
-<script>
-(function(){
-  if (new URLSearchParams(location.search).get("embed") === "1") {
-    var h = document.querySelector("header.topbar");
-    if (h) h.style.display = "none";
-  }
-})();
-</script>
 </body>
 </html>

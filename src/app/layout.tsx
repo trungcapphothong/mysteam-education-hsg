@@ -24,6 +24,22 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <div className="top-ticker">
+          <div className="top-ticker-inner">
+            <span>
+              Kỳ thi HSG Tin học 12 TP.HCM (KH 9763/KH-SGDĐT) · Ngày thi chính thức:{" "}
+              <strong>26/01/2027</strong> · 120 phút · Themis 1.9
+            </span>
+            <a
+              href="https://colab.research.google.com/github/trungcapphothong/mysteam-education-hsg/blob/main/colab-notebooks/08_Bo_De_Luyen_Tap_Mo_Rong_6_Tinh_23_Bai_HSG12_TPHCM.ipynb"
+              target="_blank"
+              rel="noreferrer"
+              className="ticker-cta"
+            >
+              Mở Google Colab 23 bài mở rộng →
+            </a>
+          </div>
+        </div>
         <header className="site-header">
           <div className="header-inner">
             <Link href="/hsg-tphcm" className="brand-lockup">
@@ -36,11 +52,12 @@ export default function RootLayout({
               </div>
             </Link>
             <nav className="nav-links" aria-label="Điều hướng chính">
-              <Link href="/hsg-tphcm">Kho 06 bộ đề</Link>
+              <Link href="/hsg-tphcm">Kho đề chuẩn</Link>
+              <Link href="/tracer">Chạy tay Python 3</Link>
               <Link href="/hsg-tphcm/de-06-thi-thu-tong-hop">Thi thử 26/01/2027</Link>
               <a href="/sites/roadmap.html">Lịch 12+4 tuần</a>
               <a href="/sites/themis-guide.html">Themis 1.9</a>
-              <a href="/sites/index.html">Cổng Google Sites</a>
+              <a href="/sites/index.html">Google Sites</a>
             </nav>
           </div>
         </header>

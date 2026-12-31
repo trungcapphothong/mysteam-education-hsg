@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Widget Chạy Tay Từng Dòng Python 3 · mysteam.education</title>
+  <meta name="description" content="Trình mô phỏng chạy tay từng dòng Python 3 tương tác 5 thuật toán trọng tâm HSG Tin học 12 TP.HCM — nhúng Google Sites, Web App & Google Colab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: hsl(40, 25%, 97%);
+      --bg-surface: #ffffff;
+      --bg-code: #0f172a;
+      --ink-primary: #132030;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border-light: #e2e8f0;
+      --brand: #0f766e;
+      --brand-hover: #0d5f59;
+      --brand-soft: #ecfdf5;
+      --amber: #c26d0a;
+      --amber-soft: #fff7ed;
+      --navy: #1e3a5f;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      padding: 18px;
+      line-height: 1.55;
+    }
+    body.embed-mode { padding: 8px; background: transparent; }
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .topbar {
+      background: linear-gradient(125deg, #0b3b3c 0%, #164e63 55%, #1e3a5f 100%);
+      color: #fff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #99f6e4;
+      margin-bottom: 4px;
+    }
+    .topbar h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #f0fdfa;
+    }
+    .pill.mono { font-family: "JetBrains Mono", monospace; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .tab {
+      border: 1px solid var(--border-light);
+      background: #fff;
+      color: var(--ink-secondary);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { border-color: var(--brand); color: var(--brand); }
+    .tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .input-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 190px; }
+    .field.sm { max-width: 210px; min-width: 140px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
+    .field input {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-hover); }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #a45b07; }
+    .btn-secondary { background: #fff; border-color: #cbd5e1; color: var(--ink-primary); }
+    .btn-secondary:hover:not(:disabled) { background: #f1f5f9; }
+    .speed-wrap { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-secondary); }
+    .speed-wrap select {
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+    }
+    .slider-row { padding: 8px 20px 2px; background: #fff; }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--brand); cursor: pointer; }
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 18px;
+      padding: 16px 20px 20px;
+    }
+    @media (max-width: 820px) {
+      .stage { grid-template-columns: 1fr; }
+    }
+    .code-panel {
+      background: var(--bg-code);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      padding: 10px 14px;
+      border-bottom: 1px solid #1e293b;
+      background: #0b1220;
+    }
+    .code-list {
+      padding: 10px 0;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+    .code-line {
+      display: flex;
+      gap: 12px;
+      padding: 3px 14px;
+      border-left: 3px solid transparent;
+      transition: background 0.15s ease;
+    }
+    .code-line.active {
+      background: rgba(20, 184, 166, 0.22);
+      border-left-color: #2dd4bf;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .gutter { width: 22px; text-align: right; color: #64748b; user-select: none; flex-shrink: 0; }
+    .code-line.active .gutter { color: #2dd4bf; }
+    .inspector { display: flex; flex-direction: column; gap: 12px; }
+    .box {
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+    .box.explain { background: var(--brand-soft); border-color: #99f6e4; }
+    .box-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+    .box.explain .box-title { color: #0f766e; }
+    .explain p { font-size: 14px; color: #134e4a; font-weight: 500; }
+    .vars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 8px;
+    }
+    .var-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 7px 10px;
+      transition: all 0.2s ease;
+    }
+    .var-card.changed {
+      background: var(--amber-soft);
+      border-color: #f59e0b;
+      transform: translateY(-1px);
+    }
+    .var-name {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+    .var-card.changed .var-name { color: #b45309; }
+    .var-val {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-family: "JetBrains Mono", monospace;
+      word-break: break-word;
+      margin-top: 2px;
+    }
+    .console-out {
+      background: #0f172a;
+      color: #6ee7b7;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      min-height: 46px;
+      white-space: pre-wrap;
+    }
+    .foot-note {
+      padding: 10px 20px;
+      border-top: 1px solid var(--border-light);
+      background: #f8fafc;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div>
+        <div class="eyebrow">MySTEAM Education · Trình chạy tay từng dòng Python 3</div>
+        <h1 id="algoTitle">Sàng Eratosthenes tìm số nguyên tố ≤ N</h1>
+      </div>
+      <div class="pills">
+        <span class="pill" id="algoRef">Bài 1 (4,5đ) · Số học</span>
+        <span class="pill mono" id="algoComp">O(N log log N)</span>
+      </div>
+    </div>
+
+    <div class="tabs" id="algoTabs" role="tablist"></div>
+
+    <div class="input-bar">
+      <div class="field">
+        <label for="inpA" id="lblA">Nhập N (5..25)</label>
+        <input id="inpA" type="text" value="12" />
+      </div>
+      <div class="field sm" id="fieldBWrap" style="display:none;">
+        <label for="inpB" id="lblB">Tham số K</label>
+        <input id="inpB" type="text" value="" />
+      </div>
+      <button class="btn btn-primary" id="btnApply" type="button">Nạp dữ liệu</button>
+    </div>
+
+    <div class="controls">
+      <div class="btn-group">
+        <button class="btn btn-secondary" id="btnPrev" type="button">◀ Lùi bước</button>
+        <button class="btn btn-primary" id="btnNext" type="button">Bước tiếp ▶</button>
+        <button class="btn btn-amber" id="btnPlay" type="button">⏯ Tự chạy</button>
+        <button class="btn btn-secondary" id="btnReset" type="button">↺ Chạy lại</button>
+      </div>
+      <div class="speed-wrap">
+        <span>Bước <strong id="stepNow">1</strong> / <span id="stepTotal">1</span></span>
+        <select id="speedSel" aria-label="Tốc độ tự chạy">
+          <option value="1200">Chậm (0.5x)</option>
+          <option value="750" selected>Vừa (1.0x)</option>
+          <option value="350">Nhanh (2.0x)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <input id="stepSlider" type="range" min="0" max="0" value="0" aria-label="Thanh trượt bước thực thi" />
+    </div>
+
+    <div class="stage">
+      <div class="code-panel">
+        <div class="panel-label">Mã nguồn Python 3 (dòng đang thực thi được tô sáng)</div>
+        <div class="code-list" id="codeList"></div>
+      </div>
+
+      <div class="inspector">
+        <div class="box explain">
+          <div class="box-title" id="explainTitle">Giải thích bước hiện tại</div>
+          <p id="explainText"></p>
+        </div>
+        <div class="box">
+          <div class="box-title">Bảng trạng thái biến (biến mới đổi màu cam)</div>
+          <div class="vars-grid" id="varsGrid"></div>
+        </div>
+        <div class="box">
+          <div class="box-title">Màn hình kết quả (BAI.OUT / stdout)</div>
+          <pre class="console-out" id="consoleOut">(chưa in kết quả...)</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      <span><strong>XMasterAI TMĐ</strong> – Thầy Trương Minh Điệp (TT GDNN–GDTX Thủ Đức)</span>
+      <span>Nhúng Google Sites / Colab: <code>?embed=1&amp;algo=sieve|twopointers|bsearch|dp_coin|dijkstra</code></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("embed") === "1") document.body.classList.add("embed-mode");
+
+      function parseNums(raw, fallback, maxLen) {
+        const arr = String(raw || "").trim().split(/[\s,;]+/).map(Number).filter(Number.isFinite).map(Math.trunc);
+        return arr.length ? arr.slice(0, maxLen || 8) : fallback;
+      }
+      function pushStep(steps, line, vars, output, explain) {
+        const prev = steps.length ? steps[steps.length - 1].vars : {};
+        const changed = Object.keys(vars).filter((k) => prev[k] !== vars[k]);
+        steps.push({ line, vars: { ...vars }, changed, output: [...output], explain });
+      }
+
+      const ALGOS = [
+        {
+          id: "sieve", shortLabel: "1. Sàng nguyên tố",
+          title: "Sàng Eratosthenes tìm số nguyên tố ≤ N",
+          ref: "Bài 1 (4,5đ) · Số học", comp: "O(N log log N)",
+          lblA: "Nhập N (5..25)", lblB: "", defA: "12", defB: "", hasB: false,
+          code: [
+            "n = int(input())",
+            "is_prime = [True] * (n + 1)",
+            "is_prime[0] = is_prime[1] = False",
+            "for i in range(2, int(n ** 0.5) + 1):",
+            "    if is_prime[i]:",
+            "        for j in range(i * i, n + 1, i):",
+            "            is_prime[j] = False",
+            "primes = [x for x in range(2, n + 1) if is_prime[x]]",
+            "print(len(primes), primes)"
+          ],
+          gen(aRaw) {
+            const n = Math.max(5, Math.min(25, Math.trunc(Number(aRaw)) || 12));
+            const steps = [], out = [];
+            const fmt = (arr) => arr.map((v, idx) => (idx >= 2 && v ? idx : null)).filter(Boolean).join(", ");
+            pushStep(steps, 1, { n: String(n) }, out, `Đọc giới hạn n = ${n}.`);
+            const ip = new Array(n + 1).fill(true);
+            pushStep(steps, 2, { n: String(n), "ứng_viên": fmt(ip) }, out, `Khởi tạo mảng is_prime độ dài ${n + 1} toàn True.`);
+            ip[0] = ip[1] = false;
+            pushStep(steps, 3, { n: String(n), "ứng_viên": fmt(ip) }, out, "Loại 0 và 1 vì không phải số nguyên tố.");
+            const lim = Math.floor(Math.sqrt(n));
+            for (let i = 2; i <= lim; i++) {
+              pushStep(steps, 4, { n: String(n), i: String(i), "ứng_viên": fmt(ip) }, out, `Xét i = ${i} (chạy tới floor(sqrt(${n})) = ${lim}).`);
+              pushStep(steps, 5, { n: String(n), i: String(i), "is_prime[i]": String(ip[i]), "ứng_viên": fmt(ip) }, out, ip[i] ? `${i} là số nguyên tố → gạch các bội từ ${i * i}.` : `${i} đã bị gạch trước đó → bỏ qua.`);
+              if (ip[i]) {
+                for (let j = i * i; j <= n; j += i) {
+                  pushStep(steps, 6, { i: String(i), j: String(j), "ứng_viên": fmt(ip) }, out, `Duyệt bội j = ${j} của ${i}.`);
+                  ip[j] = false;
+                  pushStep(steps, 7, { i: String(i), j: String(j), "ứng_viên": fmt(ip) }, out, `Đánh dấu is_prime[${j}] = False.`);
+                }
+              }
+            }
+            const primes = [];
+            for (let x = 2; x <= n; x++) if (ip[x]) primes.push(x);
+            pushStep(steps, 8, { primes: `[${primes.join(", ")}]` }, out, `Thu được ${primes.length} số nguyên tố ≤ ${n}.`);
+            out.push(`${primes.length} [${primes.join(", ")}]`);
+            pushStep(steps, 9, { count: String(primes.length), primes: `[${primes.join(", ")}]` }, out, `Hoàn tất! In số lượng và danh sách số nguyên tố.`);
+            return steps;
+          }
+        },
+        {
+          id: "twopointers", shortLabel: "2. Hai con trỏ",
+          title: "Two Pointers đếm cặp |A[j] - A[i]| ≤ K",
+          ref: "Bài 2 (4,5đ) · Đề 01", comp: "O(N log N)",
+          lblA: "Mảng A (tối đa 8 số)", lblB: "Chênh lệch K", defA: "1 5 2 8 4", defB: "3", hasB: true,
+          code: [
+            "a.sort()",
+            "ans, j = 0, 0",
+            "for i in range(len(a)):",
+            "    while j < len(a) and a[j] - a[i] <= k:",
+            "        j += 1",
+            "    ans += (j - i - 1)",
+            "print(ans)"
+          ],
+          gen(aRaw, bRaw) {
+            const a = parseNums(aRaw, [1, 5, 2, 8, 4], 8).sort((x, y) => x - y);
+            const k = Math.max(0, Math.trunc(Number(bRaw)) || 3);
+            const steps = [], out = [];
+            pushStep(steps, 1, { a: `[${a.join(", ")}]`, k: String(k) }, out, `Sắp xếp mảng tăng dần: [${a.join(", ")}].`);
+            let ans = 0, j = 0;
+            pushStep(steps, 2, { a: `[${a.join(", ")}]`, k: String(k), ans: "0", j: "0" }, out, "Khởi tạo ans = 0 và con trỏ phải j = 0.");
+            for (let i = 0; i < a.length; i++) {
+              pushStep(steps, 3, { i: String(i), "a[i]": String(a[i]), j: String(j), ans: String(ans) }, out, `Cố định i = ${i} (a[${i}] = ${a[i]}).`);
+              while (j < a.length && a[j] - a[i] <= k) {
+                pushStep(steps, 4, { i: String(i), j: String(j), "a[j]-a[i]": `${a[j] - a[i]} <= ${k}`, ans: String(ans) }, out, `a[${j}] - a[${i}] = ${a[j] - a[i]} ≤ ${k} → đẩy j tiến lên.`);
+                j++;
+                pushStep(steps, 5, { i: String(i), j: String(j), ans: String(ans) }, out, `Tăng j lên ${j}.`);
+              }
+              const add = j - i - 1;
+              ans += add;
+              pushStep(steps, 6, { i: String(i), j: String(j), "cặp_mới": String(add), ans: String(ans) }, out, `Cộng thêm ${add} cặp mới → ans = ${ans}.`);
+            }
+            out.push(String(ans));
+            pushStep(steps, 7, { ans: String(ans) }, out, `Hoàn tất! Tổng số cặp hợp lệ là ${ans}.`);
+            return steps;
+          }
+        },
+        {
+          id: "bsearch", shortLabel: "3. Chặt nhị phân",
+          title: "Binary Search on Answer — Cắt gỗ độ cao H",
+          ref: "Bài 2 (4,5đ) · Đề 04", comp: "O(N log maxA)",
+          lblA: "Các thanh gỗ a_i", lblB: "Lượng gỗ cần K", defA: "20 15 10 17", defB: "7", hasB: true,
+          code: [
+            "low, high, ans = 0, max(a), 0",
+            "while low <= high:",
+            "    mid = (low + high) // 2",
+            "    wood = sum(x - mid for x in a if x > mid)",
+            "    if wood >= k:",
+            "        ans = mid; low = mid + 1",
+            "    else:",
+            "        high = mid - 1",
+            "print(ans)"
+          ],
+          gen(aRaw, bRaw) {
+            const a = parseNums(aRaw, [20, 15, 10, 17], 8).map((x) => Math.max(1, x));
+            const k = Math.max(1, Math.trunc(Number(bRaw)) || 7);
+            const steps = [], out = [];
+            let low = 0, high = Math.max(...a), ans = 0;
+            pushStep(steps, 1, { a: `[${a.join(", ")}]`, k: String(k), low: "0", high: String(high), ans: "0" }, out, `Đặt khoảng chặt nhị phân [0, ${high}].`);
+            while (low <= high) {
+              pushStep(steps, 2, { low: String(low), high: String(high), ans: String(ans) }, out, `Khoảng [${low}, ${high}] còn hợp lệ.`);
+              const mid = Math.floor((low + high) / 2);
+              pushStep(steps, 3, { low: String(low), mid: String(mid), high: String(high), ans: String(ans) }, out, `Thử độ cao giữa mid = ${mid}.`);
+              const wood = a.reduce((s, x) => s + (x > mid ? x - mid : 0), 0);
+              pushStep(steps, 4, { mid: String(mid), wood: String(wood), k: String(k), ans: String(ans) }, out, `Lượng gỗ thu được tại H = ${mid} là wood = ${wood}.`);
+              if (wood >= k) {
+                pushStep(steps, 5, { mid: String(mid), wood: `${wood} >= ${k}` }, out, `Đủ gỗ → lưu ans = ${mid} và thử nâng cưa.`);
+                ans = mid; low = mid + 1;
+                pushStep(steps, 6, { low: String(low), high: String(high), ans: String(ans) }, out, `Cập nhật ans = ${ans}, low = ${low}.`);
+              } else {
+                pushStep(steps, 7, { mid: String(mid), wood: `${wood} < ${k}` }, out, `Thiếu gỗ → hạ lưỡi cưa xuống.`);
+                high = mid - 1;
+                pushStep(steps, 8, { low: String(low), high: String(high), ans: String(ans) }, out, `Cập nhật high = ${high}.`);
+              }
+            }
+            out.push(String(ans));
+            pushStep(steps, 9, { ans: String(ans) }, out, `Hoàn tất! Độ cao lớn nhất H = ${ans}.`);
+            return steps;
+          }
+        },
+        {
+          id: "dp_coin", shortLabel: "4. Quy hoạch động",
+          title: "DP Đổi tiền tối thiểu (Coin Change)",
+          ref: "Bài 3 (4,0đ) · Đề 04", comp: "O(N × S)",
+          lblA: "Các mệnh giá xu", lblB: "Tổng cần đổi S (1..12)", defA: "1 3 4", defB: "6", hasB: true,
+          code: [
+            "dp = [INF] * (S + 1); dp[0] = 0",
+            "for c in coins:",
+            "    for j in range(c, S + 1):",
+            "        if dp[j - c] + 1 < dp[j]:",
+            "            dp[j] = dp[j - c] + 1",
+            "print(dp[S] if dp[S] < INF else -1)"
+          ],
+          gen(aRaw, bRaw) {
+            const coins = Array.from(new Set(parseNums(aRaw, [1, 3, 4], 4).filter((x) => x > 0))).sort((x, y) => x - y);
+            const S = Math.max(1, Math.min(12, Math.trunc(Number(bRaw)) || 6));
+            const INF = 999, dp = new Array(S + 1).fill(INF); dp[0] = 0;
+            const fmt = () => "[" + dp.map((v) => (v >= INF ? "∞" : v)).join(", ") + "]";
+            const steps = [], out = [];
+            pushStep(steps, 1, { coins: `[${coins.join(", ")}]`, S: String(S), dp: fmt() }, out, `Khởi tạo dp[0] = 0, các vị trí 1..${S} là ∞.`);
+            for (const c of coins) {
+              pushStep(steps, 2, { c: String(c), dp: fmt() }, out, `Xét mệnh giá xu c = ${c}.`);
+              for (let j = c; j <= S; j++) {
+                const cand = dp[j - c] + 1;
+                pushStep(steps, 3, { c: String(c), j: String(j), "dp[j-c]+1": cand >= INF ? "∞" : String(cand), dp: fmt() }, out, `Xét tổng j = ${j} từ trạng thái j - c = ${j - c}.`);
+                if (cand < dp[j]) {
+                  pushStep(steps, 4, { c: String(c), j: String(j), dp: fmt() }, out, `Tìm được cách đổi ít xu hơn (${cand} < ${dp[j] >= INF ? "∞" : dp[j]}).`);
+                  dp[j] = cand;
+                  pushStep(steps, 5, { c: String(c), j: String(j), dp: fmt() }, out, `Cập nhật dp[${j}] = ${cand}.`);
+                }
+              }
+            }
+            const ans = dp[S] < INF ? dp[S] : -1;
+            out.push(String(ans));
+            pushStep(steps, 6, { "dp[S]": String(ans), dp: fmt() }, out, `Hoàn tất! Số đồng xu ít nhất là ${ans}.`);
+            return steps;
+          }
+        },
+        {
+          id: "dijkstra", shortLabel: "5. Đồ thị Dijkstra",
+          title: "Dijkstra tìm đường ngắn nhất 1 → 4",
+          ref: "Bài 4 (4,0đ) · Đề 02", comp: "O((N + M) log N)",
+          lblA: "Trọng số 5 cạnh (1→2, 1→3, 3→2, 2→4, 3→4)", lblB: "", defA: "4 1 2 1 5", defB: "", hasB: false,
+          code: [
+            "dist = [INF] * 5; dist[1] = 0",
+            "pq = [(0, 1)]",
+            "while pq:",
+            "    d, u = heapq.heappop(pq)",
+            "    if d > dist[u]: continue",
+            "    for v, w in adj[u]:",
+            "        if d + w < dist[v]:",
+            "            dist[v] = d + w; heapq.heappush(pq, (dist[v], v))",
+            "print(dist[4])"
+          ],
+          gen(aRaw) {
+            const ws = parseNums(aRaw, [4, 1, 2, 1, 5], 5).map((x) => Math.max(1, x));
+            while (ws.length < 5) ws.push(2);
+            const adj = { 1: [[2, ws[0]], [3, ws[1]]], 2: [[4, ws[3]]], 3: [[2, ws[2]], [4, ws[4]]], 4: [] };
+            const INF = 999999, dist = [INF, 0, INF, INF, INF], pq = [[0, 1]];
+            const fd = () => "[" + [1, 2, 3, 4].map((i) => `${i}:${dist[i] >= INF ? "∞" : dist[i]}`).join(", ") + "]";
+            const fp = () => "[" + pq.map(([d, u]) => `(${d},${u})`).join(", ") + "]";
+            const steps = [], out = [];
+            pushStep(steps, 1, { dist: fd() }, out, "Khởi tạo dist[1] = 0, các đỉnh khác bằng ∞.");
+            pushStep(steps, 2, { dist: fd(), pq: fp() }, out, "Đưa (0, 1) vào hàng đợi ưu tiên pq.");
+            while (pq.length) {
+              pq.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+              pushStep(steps, 3, { dist: fd(), pq: fp() }, out, `pq còn ${pq.length} phần tử → lấy đỉnh nhỏ nhất.`);
+              const [d, u] = pq.shift();
+              pushStep(steps, 4, { d: String(d), u: String(u), dist: fd(), pq: fp() }, out, `Rút (d=${d}, u=${u}) khỏi pq.`);
+              if (d > dist[u]) {
+                pushStep(steps, 5, { d: String(d), u: String(u), "dist[u]": String(dist[u]) }, out, `Bỏ qua bản ghi cũ vì d > dist[${u}].`);
+                continue;
+              }
+              for (const [v, w] of adj[u]) {
+                pushStep(steps, 6, { u: String(u), v: String(v), w: String(w), dist: fd() }, out, `Xét cạnh ${u} → ${v} trọng số ${w}.`);
+                if (d + w < dist[v]) {
+                  pushStep(steps, 7, { u: String(u), v: String(v), "d+w": String(d + w), dist: fd() }, out, `Giãn cạnh thành công: ${d} + ${w} = ${d + w}.`);
+                  dist[v] = d + w; pq.push([dist[v], v]); pq.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+                  pushStep(steps, 8, { dist: fd(), pq: fp() }, out, `Cập nhật dist[${v}] = ${dist[v]} và đẩy vào pq.`);
+                }
+              }
+            }
+            out.push(String(dist[4]));
+            pushStep(steps, 9, { "dist[4]": String(dist[4]), dist: fd() }, out, `Hoàn tất! Khoảng cách ngắn nhất 1 → 4 là ${dist[4]}.`);
+            return steps;
+          }
+        }
+      ];
+
+      let curAlgo = ALGOS.find((x) => x.id === params.get("algo")) || ALGOS[0];
+      let steps = [];
+      let idx = 0;
+      let timer = null;
+
+      const elTabs = document.getElementById("algoTabs");
+      const elTitle = document.getElementById("algoTitle");
+      const elRef = document.getElementById("algoRef");
+      const elComp = document.getElementById("algoComp");
+      const elLblA = document.getElementById("lblA");
+      const elLblB = document.getElementById("lblB");
+      const elInpA = document.getElementById("inpA");
+      const elInpB = document.getElementById("inpB");
+      const elWrapB = document.getElementById("fieldBWrap");
+      const elCode = document.getElementById("codeList");
+      const elVars = document.getElementById("varsGrid");
+      const elOut = document.getElementById("consoleOut");
+      const elExpT = document.getElementById("explainTitle");
+      const elExp = document.getElementById("explainText");
+      const elNow = document.getElementById("stepNow");
+      const elTot = document.getElementById("stepTotal");
+      const elSlider = document.getElementById("stepSlider");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnPlay = document.getElementById("btnPlay");
+      const btnReset = document.getElementById("btnReset");
+      const btnApply = document.getElementById("btnApply");
+      const speedSel = document.getElementById("speedSel");
+
+      function stopPlay() {
+        if (timer) { clearInterval(timer); timer = null; }
+        btnPlay.textContent = "⏯ Tự chạy";
+      }
+
+      function renderTabs() {
+        elTabs.innerHTML = "";
+        ALGOS.forEach((a) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "tab" + (a.id === curAlgo.id ? " active" : "");
+          b.textContent = a.shortLabel;
+          b.onclick = () => selectAlgo(a);
+          elTabs.appendChild(b);
+        });
+      }
+
+      function selectAlgo(a) {
+        stopPlay();
+        curAlgo = a;
+        elTitle.textContent = a.title;
+        elRef.textContent = a.ref;
+        elComp.textContent = a.comp;
+        elLblA.textContent = a.lblA;
+        elInpA.value = a.defA;
+        elWrapB.style.display = a.hasB ? "flex" : "none";
+        elLblB.textContent = a.lblB;
+        elInpB.value = a.defB;
+        renderTabs();
+        rebuild();
+      }
+
+      function rebuild() {
+        stopPlay();
+        steps = curAlgo.gen(elInpA.value, elInpB.value);
+        idx = 0;
+        elSlider.max = String(Math.max(0, steps.length - 1));
+        renderStep();
+      }
+
+      function renderStep() {
+        const st = steps[idx] || steps[0];
+        elNow.textContent = String(idx + 1);
+        elTot.textContent = String(steps.length);
+        elSlider.value = String(idx);
+        btnPrev.disabled = idx <= 0;
+        btnNext.disabled = idx >= steps.length - 1;
+
+        elCode.innerHTML = curAlgo.code.map((line, i) => {
+          const ln = i + 1;
+          const act = st.line === ln;
+          const esc = line.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+          return `<div class="code-line ${act ? "active" : ""}"><span class="gutter">${act ? "▶" : ln}</span><span>${esc}</span></div>`;
+        }).join("");
+
+        elExpT.textContent = `Giải thích bước hiện tại (Dòng ${st.line})`;
+        elExp.textContent = st.explain;
+
+        elVars.innerHTML = Object.entries(st.vars).map(([k, v]) => {
+          const ch = st.changed.includes(k);
+          const ek = k.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+          const ev = String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+          return `<div class="var-card ${ch ? "changed" : ""}"><span class="var-name">${ek}</span><span class="var-val">${ev}</span></div>`;
+        }).join("");
+
+        elOut.textContent = st.output.length ? st.output.join("\n") : "(chưa in kết quả...)";
+      }
+
+      btnPrev.onclick = () => { stopPlay(); if (idx > 0) { idx--; renderStep(); } };
+      btnNext.onclick = () => { stopPlay(); if (idx < steps.length - 1) { idx++; renderStep(); } };
+      btnReset.onclick = () => { stopPlay(); idx = 0; renderStep(); };
+      btnApply.onclick = rebuild;
+      elSlider.oninput = (e) => { stopPlay(); idx = Number(e.target.value); renderStep(); };
+      btnPlay.onclick = () => {
+        if (timer) { stopPlay(); return; }
+        if (idx >= steps.length - 1) { idx = 0; renderStep(); }
+        btnPlay.textContent = "⏸ Tạm dừng";
+        timer = setInterval(() => {
+          if (idx < steps.length - 1) { idx++; renderStep(); }
+          else { stopPlay(); }
+        }, Number(speedSel.value));
+      };
+      speedSel.onchange = () => {
+        if (timer) { stopPlay(); btnPlay.click(); }
+      };
+
+      selectAlgo(curAlgo);
+    })();
+  </script>
+</body>
+</html>

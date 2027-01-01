@@ -1,0 +1,32 @@
+================================================================================
+HƯỚNG DẪN TRIỂN KHAI PHÒNG MÁY KHÔNG CÓ INTERNET (CHỈ CÓ PYTHON IDE & THEMIS 1.9)
+Hệ sinh thái MySTEAM Education · XMasterAI TMĐ – Thầy Trương Minh Điệp
+================================================================================
+
+1. YÊU CẦU TỐI THIỂU TRÊN MÁY TÍNH PHÒNG TIN HỌC:
+   - KHÔNG cần kết nối Internet.
+   - KHÔNG cần cài Gradio hay bất kỳ thư viện pip nào.
+   - Chỉ cần cài sẵn Python 3.8+ (IDLE / Thonny / VS Code) và phần mềm Themis 1.9.
+
+2. CÁCH MỞ ỨNG DỤNG ĐỒ HỌA HỌC & LUYỆN THI OFFLINE (CHỌN 1 TRONG 3 CÁCH):
+   - Cách 1 (Nhanh nhất trên Windows): Click đúp vào tệp `MO_UNG_DUNG_WINDOWS.bat`.
+     Trình duyệt web cục bộ (Edge/Chrome) sẽ tự mở giao diện 05 Tab với đủ 38 bài
+     (15 bài Olympic 30/4 chuyển hóa + 23 bài Mở rộng 6 tỉnh) và 380 test thật!
+   - Cách 2 (Chạy từ Python IDLE): Mở IDLE -> File -> Open -> chọn
+     `MO_UNG_DUNG_OFFLINE.py` -> nhấn phím F5.
+   - Cách 3 (Máy không mở được trình duyệt): Mở `CHAY_GUI_TKINTER_OFFLINE.py`
+     trong Python IDLE rồi nhấn F5 để dùng giao diện Tkinter có sẵn trong Python.
+
+3. CÁCH NẠP 380 BỘ TEST VÀO PHẦN MỀM CHẤM THI THEMIS 1.9:
+   - Bước 1: Mở Themis 1.9 -> Chọn thư mục bài chấm (Tasks) trỏ thẳng vào thư mục
+     `Themis_Tasks\` trong gói này (gồm đủ 38 bài `OL01_BAI1..OL03_BAI5` và
+     `MR01_BAI1..MR06_BAI5`, mỗi bài có sẵn `Test01..Test10` kèm cặp `.INP/.OUT`).
+   - Bước 2: Vào Dịch & Trình chấm -> Python 3 -> trỏ tới `python.exe` -> thiết lập
+     **Hệ số thời gian (Time Limit Factor) = 2.5 hoặc 3.0** (bắt buộc cho khối GDTX).
+   - Bước 3: Chế độ chấm = Đọc/Ghi tệp (`BAIk.INP` -> `BAIk.OUT`), Bộ nhớ = `256 MB`.
+
+4. CÁCH CHẤM HÀNG LOẠT CẢ LỚP KHÔNG CẦN THEMIS GUI:
+   - Gom bài làm học sinh vào thư mục con (xem mẫu trong `BaiLamHocSinh_Mau\`),
+     mỗi học sinh 1 thư mục chứa `BAI1.py .. BAI5.py`.
+   - Mở Tab 5 trên ứng dụng Web Offline (hoặc chạy `CHAM_HANG_LOAT_THEMIS.py` bằng IDLE F5)
+     để chấm tự động toàn lớp và xuất bảng điểm Excel/CSV tại `du_lieu_cham\`.

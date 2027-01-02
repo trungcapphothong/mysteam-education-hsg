@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chấm Python 3 WebAssembly (Pyodide · Themis 1.9) · mysteam.education</title>
+  <meta name="description" content="Chấm thật Python 3.12 chuẩn File I/O Themis 1.9 ngay trên trình duyệt bằng Pyodide WebAssembly — 0đ server, nhúng trực tiếp Google Sites & GitHub Pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f6f4ef; --card:#fff; --ink:#132030; --muted:#5b6878; --border:#dce3ec; --brand:#0f766e; --brand-dark:#0b5d56; --brand-soft:#ecfdf5; --amber:#c26d0a; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Be Vietnam Pro", system-ui, sans-serif; background:var(--bg); color:var(--ink); padding:16px; line-height:1.55; }
+    body.embed-mode { padding:8px; background:transparent; }
+    code, pre, textarea { font-family:"JetBrains Mono", Consolas, monospace; }
+    .shell { max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+    .hero { background:linear-gradient(125deg, #0b3b3c 0%, #144e61 55%, #1d3557 100%); color:#fff; border-radius:16px; padding:18px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .hero h1 { font-size:20px; font-weight:800; }
+    .hero p { font-size:13px; color:#ccfbf1; margin-top:4px; }
+    .status-pill { background:rgba(15,23,42,0.45); border:1px solid rgba(255,255,255,0.22); border-radius:11px; padding:8px 13px; font-size:13px; font-weight:700; color:#fde68a; }
+    .status-pill.ready { color:#6ee7b7; }
+    .bar { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .bar select { flex:1; min-width:250px; padding:8px 10px; border-radius:8px; border:1px solid #cbd5e1; font-family:inherit; font-weight:600; font-size:13.5px; }
+    .btn { padding:8px 13px; border-radius:8px; border:1px solid transparent; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer; }
+    .btn-p { background:var(--brand); color:#fff; }
+    .btn-p:hover:not(:disabled) { background:var(--brand-dark); }
+    .btn-o { background:#fff; border-color:#cbd5e1; color:var(--ink); }
+    .btn-o:hover { background:#f1f5f9; }
+    .btn-a { background:#f59e0b; color:#111827; }
+    .btn:disabled { opacity:0.5; cursor:not-allowed; }
+    .grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); gap:14px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:15px 17px; display:flex; flex-direction:column; gap:10px; }
+    textarea.ed { width:100%; min-height:310px; background:#0f172a; color:#e2e8f0; border:1px solid #1e293b; border-radius:10px; padding:11px 13px; font-size:13px; line-height:1.58; }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td { border:1px solid var(--border); padding:6px 9px; text-align:left; }
+    th { background:#f1f5f9; }
+    .AC { color:#047857; font-weight:800; }
+    .ERR { color:#b91c1c; font-weight:800; }
+    .meta { background:var(--brand-soft); border:1px solid #99f6e4; border-radius:9px; padding:9px 11px; font-size:12.5px; color:#134e4a; }
+    .summary { padding:10px 13px; border-radius:10px; font-weight:700; font-size:14px; }
+    .summary.ok { background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46; }
+    .summary.part { background:#fff7ed; border:1px solid #fdba74; color:#9a3412; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="hero">
+      <div>
+        <h1>Trình Chấm Python 3 WebAssembly (Pyodide · Themis 1.9 · 0đ Server)</h1>
+        <p>Chạy thật CPython 3.12 ngay trên trình duyệt với File I/O ảo <code>BAIk.INP → BAIk.OUT</code> · MySTEAM Education</p>
+      </div>
+      <div class="status-pill" id="engStat">Đang khởi nạp Pyodide CPython 3.12...</div>
+    </div>
+
+    <div class="bar">
+      <select id="probSel" aria-label="Chọn bài thi HSG 12"></select>
+      <button class="btn btn-o" id="btnTpl" type="button">Khung File I/O</button>
+      <button class="btn btn-o" id="btnSol" type="button">Nạp lời giải mẫu</button>
+      <button class="btn btn-p" id="btnRun" type="button">Chấm thật trên trình duyệt (Pyodide)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="probPane">Đang tải ngân hàng đề...</div>
+      <div class="card">
+        <strong id="edTitle">Mã nguồn Python 3</strong>
+        <textarea class="ed" id="codeEd" spellcheck="false"></textarea>
+        <div id="sumBox"></div>
+        <div id="resWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get("embed") === "1") document.body.classList.add("embed-mode");
+      const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const tpl = (b) => `import os\nimport sys\n\ndef _setup_io():\n    if os.path.exists("BAI${b}.INP"):\n        sys.stdin = open("BAI${b}.INP", "r", encoding="utf-8")\n        sys.stdout = open("BAI${b}.OUT", "w", encoding="utf-8")\n\ndef solve():\n    _setup_io()\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    print(0)\n\nif __name__ == "__main__":\n    solve()\n`;
+
+      let PROBS = [], CUR = null, worker = null, reqSeq = 0;
+      const elStat = document.getElementById("engStat");
+      const elSel = document.getElementById("probSel");
+      const elPane = document.getElementById("probPane");
+      const elEd = document.getElementById("codeEd");
+      const elTitle = document.getElementById("edTitle");
+      const elSum = document.getElementById("sumBox");
+      const elRes = document.getElementById("resWrap");
+      const btnRun = document.getElementById("btnRun");
+
+      // Resolve worker & data paths cleanly for both /sites/pyodide-judge.html (Next.js) and /pyodide-judge.html (GitHub Pages root)
+      const isSitesSub = location.pathname.includes("/sites/");
+      const WORKER_URL = isSitesSub ? "/pyodide-worker.js" : "./pyodide-worker.js";
+      const DATA_URL = isSitesSub ? "/data/pyodide-problems.json" : "./pyodide-problems.json";
+
+      function spawn() {
+        if (worker) worker.terminate();
+        worker = new Worker(WORKER_URL);
+        worker.onmessage = (e) => {
+          if (e.data && e.data.type === "status") {
+            elStat.textContent = e.data.message;
+            elStat.classList.toggle("ready", e.data.state === "ready");
+          }
+        };
+        worker.postMessage({ type: "init" });
+      }
+
+      function runOne(code, bai, inp, expected) {
+        return new Promise((resolve) => {
+          if (!worker) spawn();
+          const reqId = ++reqSeq;
+          let done = false;
+          const t = setTimeout(() => {
+            if (done) return;
+            done = true;
+            elStat.textContent = "Đã ngắt TLE — khởi nạp lại Pyodide...";
+            elStat.classList.remove("ready");
+            spawn();
+            resolve({ verdict: "TLE", ms: 3500, detail: "Quá 3.5s (ngắt an toàn)" });
+          }, 3500);
+          const onM = (e) => {
+            const d = e.data || {};
+            if (d.type === "status") {
+              elStat.textContent = d.message;
+              elStat.classList.toggle("ready", d.state === "ready");
+              return;
+            }
+            if (d.reqId !== reqId || done) return;
+            done = true;
+            clearTimeout(t);
+            worker.removeEventListener("message", onM);
+            resolve(d.type === "error" ? { verdict: "RE", ms: 0, detail: d.message } : d);
+          };
+          worker.addEventListener("message", onM);
+          worker.postMessage({ type: "run_test", reqId, code, bai, inp, expected });
+        });
+      }
+
+      function renderProblem() {
+        CUR = PROBS.find((p) => p.task_id === elSel.value) || PROBS[0];
+        if (!CUR) return;
+        elTitle.textContent = `Mã nguồn Python 3 (${CUR.task_id} · BAI${CUR.bai}.py)`;
+        elEd.value = tpl(CUR.bai);
+        elSum.innerHTML = "";
+        elRes.innerHTML = "";
+        elPane.innerHTML = `
+          <h2 style="font-size:17px;">${esc(CUR.exam_code)} – Bài ${CUR.bai}: ${esc(CUR.title)} (${CUR.points.toFixed(1)}đ)</h2>
+          <div class="meta"><strong>Nguồn:</strong> ${esc(CUR.origin)}<br/><strong>Nâng cấp HSG 12:</strong> ${esc(CUR.upgrade)} · <code>${esc(CUR.complexity)}</code></div>
+          <p style="font-size:13.5px;">${esc(CUR.statement)}</p>
+          <p style="font-size:13px;"><strong>Input (<code>BAI${CUR.bai}.INP</code>):</strong> ${esc(CUR.input_spec)}<br/><strong>Output (<code>BAI${CUR.bai}.OUT</code>):</strong> ${esc(CUR.output_spec)}</p>
+          <table><thead><tr><th>Ví dụ BAI${CUR.bai}.INP</th><th>Ví dụ BAI${CUR.bai}.OUT</th></tr></thead>
+          <tbody><tr><td><pre>${esc(CUR.sample_in.trim())}</pre></td><td><pre>${esc(CUR.sample_out.trim())}</pre></td></tr></tbody></table>
+          <p style="font-size:12.5px;color:var(--muted);"><em>Subtasks:</em> ${esc(CUR.subtasks)}</p>
+        `;
+      }
+
+      document.getElementById("btnTpl").onclick = () => { if (CUR) elEd.value = tpl(CUR.bai); };
+      document.getElementById("btnSol").onclick = () => { if (CUR) elEd.value = CUR.solution; };
+      elSel.onchange = renderProblem;
+
+      btnRun.onclick = async () => {
+        if (!CUR) return;
+        btnRun.disabled = true;
+        btnRun.textContent = "Đang chấm CPython WASM...";
+        elSum.innerHTML = "";
+        let passed = 0, maxMs = 0;
+        const rows = [];
+        for (let i = 0; i < CUR.tests.length; i++) {
+          const tc = CUR.tests[i];
+          const r = await runOne(elEd.value, CUR.bai, tc.inp, tc.out);
+          if (r.verdict === "AC") passed++;
+          if (r.ms > maxMs) maxMs = r.ms;
+          rows.push(`<tr><td>Test 0${i + 1}</td><td>${esc(tc.name)}</td><td class="${r.verdict === "AC" ? "AC" : "ERR"}">${esc(r.verdict)}</td><td>${Number(r.ms).toFixed(1)} ms</td><td>${esc(r.detail)}</td></tr>`);
+          elRes.innerHTML = `<table><thead><tr><th>Test</th><th>Loại</th><th>KQ</th><th>Time</th><th>Chi tiết</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+        }
+        const sc = (CUR.points * passed / CUR.tests.length).toFixed(2);
+        elSum.innerHTML = `<div class="summary ${passed === CUR.tests.length ? "ok" : "part"}">${passed === CUR.tests.length ? "PASS 100% (AC)" : `Đạt ${passed}/${CUR.tests.length} test`} — ${sc}/${CUR.points.toFixed(1)} điểm · Max ${maxMs.toFixed(1)} ms (WASM)</div>`;
+        btnRun.disabled = false;
+        btnRun.textContent = "Chấm thật trên trình duyệt (Pyodide)";
+      };
+
+      spawn();
+      fetch(DATA_URL).then((r) => r.json()).then((d) => {
+        PROBS = d;
+        elSel.innerHTML = d.map((p) => `<option value="${esc(p.task_id)}">${esc(p.task_id)} · ${esc(p.title)} (${p.points.toFixed(1)}đ)</option>`).join("");
+        renderProblem();
+      });
+    })();
+  </script>
+</body>
+</html>

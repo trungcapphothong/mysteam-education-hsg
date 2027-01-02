@@ -53,10 +53,10 @@ export default function RootLayout({
             </Link>
             <nav className="nav-links" aria-label="Điều hướng chính">
               <Link href="/hsg-tphcm">Kho đề chuẩn</Link>
+              <Link href="/pyodide-judge">Chấm Pyodide (0đ)</Link>
               <Link href="/tracer">Chạy tay Python 3</Link>
               <Link href="/hsg-tphcm/de-06-thi-thu-tong-hop">Thi thử 26/01/2027</Link>
               <a href="/sites/roadmap.html">Lịch 12+4 tuần</a>
-              <a href="/sites/themis-guide.html">Themis 1.9</a>
               <a href="/sites/index.html">Google Sites</a>
             </nav>
           </div>

@@ -158,16 +158,11 @@ export default function HsgTphcmPortalPage() {
                   <a href="#kho-6-de-tphcm" className="btn-hero-primary">
                     Vào kho 06 bộ đề TP.HCM <ArrowRight size={16} />
                   </a>
+                  <Link href="/pyodide-judge" className="btn-hero-ghost">
+                    <Code2 size={15} /> Chấm Python 3 Pyodide (0đ Server)
+                  </Link>
                   <a href="#chay-tay-python" className="btn-hero-ghost">
-                    <Terminal size={15} /> Thử chạy tay từng dòng Python 3
-                  </a>
-                  <a
-                    href={`${COLAB_BASE}/08_Bo_De_Luyen_Tap_Mo_Rong_6_Tinh_23_Bai_HSG12_TPHCM.ipynb`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-hero-ghost"
-                  >
-                    Mở Colab 23 bài mở rộng <ExternalLink size={14} />
+                    <Terminal size={15} /> Thử chạy tay Python 3
                   </a>
                 </div>
               </div>

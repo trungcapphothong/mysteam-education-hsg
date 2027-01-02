@@ -1,0 +1,21 @@
+{
+  "name": "remotion-mysteam-education",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template Remotion (React/TypeScript) dựng phim bài giảng Tin học THPT 10-11-12 & HSG phong cách Thầy STEM-STEAM · Stem · Steam (MySTEAM Education)",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render MySteamLessonVideo out/BaiGiang_MySTEAM_1080p.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.240",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "course": "Tin học 12 (GDPT 2018) & Bồi dưỡng HSG TP.HCM",
+    "title": "Chặt nhị phân trên kết quả — Bí kíp ăn trọn 4,5 điểm Bài 2",
+    "watermark": "Designed by XMasterAI TMĐ · mysteam.education",
+    "fps": 30
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hero_title",
+      "durationSec": 6,
+      "speaker": "Thầy STEM-STEAM",
+      "headline": "CHẶT NHỊ PHÂN TRÊN KẾT QUẢ",
+      "goldLine": "Biến vòng lặp O(N × 10^9) TLE thành O(N log 10^9) chỉ 30 bước!",
+      "subtitle": "Chào các em! Hôm nay Thầy STEM-STEAM, Stem và Steam sẽ cùng bẻ khóa bài toán Cắt gỗ 4,5 điểm trong đề HSG 12 TP.HCM."
+    },
+    {
+      "id": "chalkboard",
+      "type": "chalkboard",
+      "durationSec": 10,
+      "speaker": "Thầy STEM-STEAM",
+      "boardTitle": "3 BƯỚC NHẬN DIỆN CHẶT NHỊ PHÂN KẾT QUẢ",
+      "lines": [
+        { "text": "1. Hỏi giá trị LỚN NHẤT / NHỎ NHẤT thỏa mãn điều kiện?", "color": "gold" },
+        { "text": "2. Kiểm tra tính ĐƠN ĐIỆU: H nhỏ đủ gỗ -> mọi H' < H cũng đủ!", "color": "white" },
+        { "text": "3. Khung Python 3 chuẩn Themis 1.9:", "color": "gold" },
+        { "text": "   while lo <= hi: mid = (lo + hi) // 2", "color": "mint" },
+        { "text": "   if check(mid): ans = mid; lo = mid + 1", "color": "mint" }
+      ],
+      "pillLabel": "Mời ghi nhớ",
+      "subtitle": "Hễ bài toán có tính đơn điệu, ta đặt khoảng [lo, hi] và chia đôi liên tục — chỉ mất 30 phép thử cho dữ liệu một tỷ!"
+    },
+    {
+      "id": "quiz",
+      "type": "quiz_abc",
+      "durationSec": 10,
+      "speaker": "Stem (Học trò nữ)",
+      "question": "Với thanh gỗ cao tối đa 10^9, chặt nhị phân cần tối đa bao nhiêu vòng lặp while?",
+      "options": [
+        { "letter": "A", "label": "Khoảng 10^9 vòng lặp (dễ bị TLE)" },
+        { "letter": "B", "label": "Chỉ khoảng 30 vòng lặp (log2(10^9) ≈ 30)" },
+        { "letter": "C", "label": "Khoảng 10^5 vòng lặp" }
+      ],
+      "correctIndex": 1,
+      "revealAtSec": 5,
+      "subtitle": "Đáp án chính xác là câu B! Nhờ chia đôi không gian tìm kiếm, 2 mũ 30 đã vượt 1 tỷ nên Python chạy dưới 50 mili-giây!"
+    }
+  ]
+}
